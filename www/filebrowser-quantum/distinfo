@@ -1,7 +1,7 @@
-TIMESTAMP = 1758087144
-SHA256 (filebrowser-quantum-v0.8.6-beta.frontend.tar.gz) = 6e4b0ef4a783668af4fa9ac7a67061c3edb110d8a1887f7e3359adddb19ac3be
-SIZE (filebrowser-quantum-v0.8.6-beta.frontend.tar.gz) = 1886866
-SHA256 (filebrowser-quantum-v0.8.6-beta.vendor.tar.gz) = 58f48e23d46e954fe48424185d02da7750062194e42b0a945545487e6f5f664a
-SIZE (filebrowser-quantum-v0.8.6-beta.vendor.tar.gz) = 67778215
-SHA256 (gtsteffaniak-filebrowser-v0.8.6-beta_GH0.tar.gz) = a021d2e874c856789fe3f629a6ce31b9db1e823d3511bd144a6a8923af14ac4f
-SIZE (gtsteffaniak-filebrowser-v0.8.6-beta_GH0.tar.gz) = 4538017
+TIMESTAMP = 1771122997
+SHA256 (filebrowser-quantum-v1.1.2-stable.frontend.tar.gz) = 6f82704fbe71130c86fc683aab60a6f65a1b6c8d7bc8514549e59b36af71e0c2
+SIZE (filebrowser-quantum-v1.1.2-stable.frontend.tar.gz) = 1894435
+SHA256 (filebrowser-quantum-v1.1.2-stable.vendor.tar.gz) = db1c5c76d259e440ed4c792ec777b300d2221e584f28dbac13c2ff9d28ddf6e3
+SIZE (filebrowser-quantum-v1.1.2-stable.vendor.tar.gz) = 113678755
+SHA256 (gtsteffaniak-filebrowser-v1.1.2-v1.1.2-stable_GH0.tar.gz) = 195e45f26b739a9b0e434697e3467101614f2b124998732e3bedfe668ccd5af6
+SIZE (gtsteffaniak-filebrowser-v1.1.2-v1.1.2-stable_GH0.tar.gz) = 4770675

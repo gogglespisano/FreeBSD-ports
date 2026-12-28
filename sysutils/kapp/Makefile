@@ -1,6 +1,6 @@
 PORTNAME=	kapp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.63.3
+DISTVERSION=	0.65.0
 PORTREVISION=	4
 CATEGORIES=	sysutils
 
@@ -10,8 +10,10 @@ WWW=		https://github.com/carvel-dev/kapp
 
 LICENSE=	APACHE20
 
-USES=		go:1.22,modules
-GO_MODULE=	github.com/carvel-dev/${PORTNAME}
+USES=		go:modules
+USE_GITHUB=	yes
+GH_ACCOUNT=	carvel-dev
+
 GO_TARGET=	./cmd/${PORTNAME}
 GO_BUILDFLAGS=	-ldflags="-X carvel.dev/kapp/pkg/kapp/version.Version=v${DISTVERSION}"
 

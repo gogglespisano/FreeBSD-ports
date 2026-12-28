@@ -1,5 +1,5 @@
-TIMESTAMP = 1754718804
-SHA256 (go/databases_redis_exporter/redis_exporter-v1.75.0/v1.75.0.mod) = 25227d73a083623f98f8a05484f1e0d92e50f338859765bbcd1242ab27d0e5f2
-SIZE (go/databases_redis_exporter/redis_exporter-v1.75.0/v1.75.0.mod) = 695
-SHA256 (go/databases_redis_exporter/redis_exporter-v1.75.0/v1.75.0.zip) = b977df1782ffcbe5a5511ebfacbcd0803f2b50cb046b580714a82286120a5b3b
-SIZE (go/databases_redis_exporter/redis_exporter-v1.75.0/v1.75.0.zip) = 129564
+TIMESTAMP = 1770878792
+SHA256 (go/databases_redis_exporter/redis_exporter-v1.81.0/v1.81.0.mod) = 8a994ae9267097d1d349f4bd4f8801510739e51fe4955c243e83dc042b2b9141
+SIZE (go/databases_redis_exporter/redis_exporter-v1.81.0/v1.81.0.mod) = 780
+SHA256 (go/databases_redis_exporter/redis_exporter-v1.81.0/v1.81.0.zip) = 126971a45573c091a977551f23d03608cb2eab76fbf127a9c0ba4bbbe34fff89
+SIZE (go/databases_redis_exporter/redis_exporter-v1.81.0/v1.81.0.zip) = 150094

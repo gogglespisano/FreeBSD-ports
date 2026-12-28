@@ -1,5 +1,6 @@
 PORTNAME=	bash-completion
-PORTVERSION=	2.16.0
+PORTVERSION=	2.17.0
+PORTREVISION=	1
 PORTEPOCH=	2
 CATEGORIES=	shells
 MASTER_SITES=	https://github.com/scop/bash-completion/releases/download/${PORTVERSION}/
@@ -11,13 +12,15 @@ WWW=		https://github.com/scop/bash-completion
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-TEST_DEPENDS=	runtest:misc/dejagnu \
-		${LOCALBASE}/lib/tcllib/cmdline/cmdline.tcl:devel/tcllib
+TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pexpect>=4:misc/py-pexpect@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}pytest-xdist>=0,1:devel/py-pytest-xdist@${PY_FLAVOR}
 
-USES=		autoreconf gmake pathfix tar:xz
+USES=		autoreconf gmake python:test tar:xz
+USE_PYTHON=	pytest
 
 GNU_CONFIGURE=	yes
 NO_ARCH=	yes
+TEST_WRKSRC=	${WRKSRC}/test
 
 SUB_FILES=	pkg-message
 SUB_LIST=	RUNFILE=${DATADIR}/bash_completion.sh
@@ -40,6 +43,12 @@ BASH_STATIC_RUN_DEPENDS=bash:shells/bash-static
 FREEBSD_RUN_DEPENDS=	bash-completion-freebsd>=0:shells/bash-completion-freebsd
 ZFS_RUN_DEPENDS=	bash-completion-zfs>=0:shells/bash-completion-zfs
 
+.include <bsd.port.options.mk>
+
+.if ${ARCH} == riscv64
+EXTRACT_CMD=	${SETENV} LC_ALL=en_US.UTF-8 /usr/bin/bsdtar
+.endif
+
 post-configure:
 	@${REINPLACE_CMD} \
 		-e 's|/etc/ssl/openssl.cnf|${PREFIX}& &|g' \
@@ -53,10 +62,5 @@ post-configure:
 
 post-install:
 	${RM} ${STAGEDIR}${DATADIR}/completions/makepkg
-
-do-test:
-.for test in runCompletion runInstall runUnit
-	-cd ${WRKSRC}/test && bash ${test}
-.endfor
 
 .include <bsd.port.mk>

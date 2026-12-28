@@ -8,7 +8,7 @@
  * stunnel.xml
  *
  * part of pfSense (https://www.pfsense.org)
- * Copyright (c) 2015-2025 Rubicon Communications, LLC (Netgate)
+ * Copyright (c) 2015-2026 Rubicon Communications, LLC (Netgate)
  * All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,6 +28,7 @@
 	<name>stunnel</name>
 	<version>%%PKGVERSION%%</version>
 	<title>Services: Secure Tunnel</title>
+	<addedit_string>stunnel: changed settings</addedit_string>
 	<include_file>/usr/local/pkg/stunnel.inc</include_file>
 	<menu>
 		<name>STunnel</name>

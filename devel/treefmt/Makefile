@@ -1,7 +1,7 @@
 PORTNAME=	treefmt
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.1.1
-PORTREVISION=	3
+PORTREVISION=	7
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -12,7 +12,7 @@ WWW=		https://treefmt.com/ \
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.22,modules
+USES=		go:modules
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	numtide

@@ -1,5 +1,5 @@
-TIMESTAMP = 1757930396
-SHA256 (go/sysutils_helm/helm-v3.19.0/v3.19.0.mod) = b7911e46e951001cb367fbb8859f42db90508b33430f582b200bd158c37ab305
-SIZE (go/sysutils_helm/helm-v3.19.0/v3.19.0.mod) = 9035
-SHA256 (go/sysutils_helm/helm-v3.19.0/v3.19.0.zip) = 38d500d1a214a44231ad64bd73e3171f919f452a5ae2fede855c6f5f41437881
-SIZE (go/sysutils_helm/helm-v3.19.0/v3.19.0.zip) = 1402542
+TIMESTAMP = 1774190448
+SHA256 (go/sysutils_helm/helm-v3.20.1/v3.20.1.mod) = 4484db986de2dff401fbc1b24d3b75d0cfdd787083d0e93a50d41c862ed981af
+SIZE (go/sysutils_helm/helm-v3.20.1/v3.20.1.mod) = 8790
+SHA256 (go/sysutils_helm/helm-v3.20.1/v3.20.1.zip) = 1a81112324cafc148326af6469cf66c6756880e5a8a43250d547e4338c839c24
+SIZE (go/sysutils_helm/helm-v3.20.1/v3.20.1.zip) = 1405207

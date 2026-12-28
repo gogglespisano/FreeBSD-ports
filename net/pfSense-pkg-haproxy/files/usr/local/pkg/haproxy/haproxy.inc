@@ -3,7 +3,7 @@
  * haproxy.inc
  *
  * part of pfSense (https://www.pfsense.org)
- * Copyright (c) 2009-2025 Rubicon Communications, LLC (Netgate)
+ * Copyright (c) 2009-2026 Rubicon Communications, LLC (Netgate)
  * Copyright (c) 2013-2016 PiBa-NL
  * All rights reserved.
  *
@@ -27,6 +27,8 @@ require_once("notices.inc");
 require_once("filter.inc");
 require_once("haproxy_utils.inc");
 require_once("haproxy_socketinfo.inc");
+
+define('LOG_PREFIX_PKG_HAPROXY', 'HAProxy');
 
 $d_haproxyconfdirty_path = $g['varrun_path'] . "/haproxy.conf.dirty";
 #region Global haproxy array item definitions..
@@ -1351,7 +1353,7 @@ function haproxy_check_and_run(&$messages, $reload, $force = false) {
 	global $g, $haproxy_server_state_path;
 	if ($force) {
 		unlink_if_exists($haproxy_server_state_path);
-		log_error("Removed HAProxy server state file.");
+		logger(LOG_INFO, localize_text("Removed HAProxy server state file."), LOG_PREFIX_PKG_HAPROXY);
 	}
 	$testpath = "{$g['varetc_path']}/haproxy_test";
 	haproxy_writeconf($testpath);
@@ -1370,13 +1372,13 @@ function haproxy_check_and_run(&$messages, $reload, $force = false) {
 			$messages .= "<br/>" . htmlspecialchars($line) . "\n";
 			$syslogmessage .= str_replace("\n"," ", $line) . " ";
 		}
-		syslog(LOG_NOTICE, "haproxy: check error output: {$syslogmessage}");
+		logger(LOG_NOTICE, localize_text("check error output: %s", $syslogmessage), LOG_PREFIX_PKG_HAPROXY);
 	}
 	$ok = strstr($retval, "Configuration file is valid");
 	if ($ok && $reload) {
 		global $haproxy_run_message;
 		rmdir_recursive($testpath);
-		$ok = haproxy_check_run(1) == 0;
+		$ok = haproxy_check_run(1, !$force) == 0;
 		$messages = $haproxy_run_message;
 	}
 	return $ok;
@@ -1445,6 +1447,7 @@ function haproxy_write_certificate_fullchain($filename, $certid, $append = false
 function haproxy_write_certificate_issuer($filename, $certid) {
 	$cert = haproxy_lookup_cert($certid);
 	$certchaincontent = ca_chain($cert);
+	$certcontent = '';
 	if ($certchaincontent != "") {
 		$certcontent .= "\r\n" . $certchaincontent;
 	}
@@ -1472,25 +1475,25 @@ function haproxy_updateocsp_one($socketupdate, $filename, $name) {
 	global $openssl111;
 	if (file_exists("{$filename}.ocsp")) {
 		// If the .ocsp file exists we want to use ocsp
-		syslog(LOG_NOTICE, "HAProxy Retrieving OCSP for frontend {$name}.. ");
+		logger(LOG_NOTICE, localize_text("Retrieving OCSP for frontend %s.. ", $name), LOG_PREFIX_PKG_HAPROXY);
 		$ocsp_url = haproxy_getocspurl($filename);
 		$ocsp_host = parse_url($ocsp_url, PHP_URL_HOST);
 		$ocsp_host_dm = ($openssl111) ? "=" : " ";
 		if (empty($ocsp_url)) {
 			// If cert does not have a ocsp_uri, it cannot be updated..
-			syslog(LOG_ERR, "HAProxy OCSP ERROR Cert does not have a ocsp_uri");
+			logger(LOG_ERR, localize_text("OCSP ERROR Cert does not have a %s", 'ocsp_uri'), LOG_PREFIX_PKG_HAPROXY);
 		} else {
 			$retval = exec("openssl ocsp -issuer {$filename}.issuer -verify_other {$filename}.issuer -cert {$filename} -url {$ocsp_url} -header Host{$ocsp_host_dm}{$ocsp_host} -respout {$filename}.ocsp 2>&1", $output, $err);
 			if ($socketupdate) {
 				$ocspresponse = base64_encode(file_get_contents("{$filename}.ocsp"));
 				$r = haproxy_socket_command("set ssl ocsp-response $ocspresponse");
 				if ($r[0] == "OCSP Response updated!\n") {
-					syslog(LOG_NOTICE, "HAProxy OCSP socket update successful for frontend {$name}..result: ".$retval);
+					logger(LOG_NOTICE, localize_text("OCSP socket update successful for frontend %s..result: %s", $name, $retval), LOG_PREFIX_PKG_HAPROXY);
 				} else {
-					syslog(LOG_ERR, "HAProxy OCSP ERROR while performing haproxy socket update OCSP response for:  {$name}");
+					logger(LOG_ERR, localize_text("OCSP ERROR while performing haproxy socket update OCSP response for: %s", $name), LOG_PREFIX_PKG_HAPROXY);
 				}
 			} else {
-				syslog(LOG_NOTICE, "HAProxy Retrieving OCSP for frontend {$name}..result: ".$retval);
+				logger(LOG_NOTICE, localize_text("Retrieving OCSP for frontend %s..result: %s", $name, $retval), LOG_PREFIX_PKG_HAPROXY);
 			}
 		}
 	}
@@ -2485,7 +2488,7 @@ function haproxy_carpipismaster($ip) {
 	return null;
 }
 
-function haproxy_check_run($reload) {
+function haproxy_check_run($reload, $keep_server_state = true) {
 	global $g, $haproxy_run_message, $haproxy_server_state_path;
 	haproxy_config_init();
 	$haproxylock = lock("haproxy", LOCK_EX);
@@ -2493,7 +2496,7 @@ function haproxy_check_run($reload) {
 	$configpath = "{$g['varetc_path']}/haproxy";
 
 	if ($reload) {
-		if (haproxy_is_running()) {
+		if ($keep_server_state && haproxy_is_running()) {
 			$r = haproxy_socket_command("show servers state");
 			file_put_contents($haproxy_server_state_path, $r);
 		}
@@ -2519,7 +2522,7 @@ function haproxy_check_run($reload) {
 			$status = haproxy_carpipismaster($a_global['carpdev']);
 			if (!$status) {
 				if (haproxy_is_running()) {
-					log_error("Stopping haproxy on CARP backup.");
+					logger(LOG_INFO, localize_text("Stopping haproxy on CARP backup."), LOG_PREFIX_PKG_HAPROXY);
 					//exec("/bin/pkill -F /var/run/haproxy.pid haproxy");//doesnt work for multiple pid's in a pidfile
 					haproxy_kill();
 				}
@@ -2529,7 +2532,7 @@ function haproxy_check_run($reload) {
 				unlock($haproxylock);
 				return (0);
 			}
-			log_error("Starting haproxy on CARP master.");
+			logger(LOG_INFO, localize_text("Starting haproxy on CARP master."), LOG_PREFIX_PKG_HAPROXY);
 			/* fallthrough */
 		} elseif ($reload == 0) {
 			unlock($haproxylock);
@@ -2558,14 +2561,14 @@ function haproxy_check_run($reload) {
 				$sf_st = "-sf";//finish serving existing connections exit when done, and the new process is listening
 			}
 
-			syslog(LOG_NOTICE, "haproxy: reload old pid:$old_pid");
+			logger(LOG_NOTICE, localize_text("reload old pid:%s", $old_pid), LOG_PREFIX_PKG_HAPROXY);
 			$restartargs = "";
 			if (haproxy_version() >= "1.8") {
 				$restartargs = " -x /tmp/haproxy.socket";
 			}
 			exec("/usr/local/sbin/haproxy -f {$configpath}/haproxy.cfg -p /var/run/haproxy.pid -D $restartargs $sf_st `cat /var/run/haproxy.pid` 2>&1", $output, $errcode);
 		} else {
-			syslog(LOG_NOTICE, "haproxy: starting old pid:$old_pid");
+			logger(LOG_NOTICE, localize_text("starting old pid:%s", $old_pid), LOG_PREFIX_PKG_HAPROXY);
 			exec("/usr/local/sbin/haproxy -f {$configpath}/haproxy.cfg -p /var/run/haproxy.pid -D 2>&1", $output, $errcode);
 		}
 		if (file_exists('/var/run/haproxy.pid')){
@@ -2573,7 +2576,7 @@ function haproxy_check_run($reload) {
 		} else {
 			$new_pid = 'none';
 		}
-		syslog(LOG_NOTICE, "haproxy: started new pid:$new_pid");
+		logger(LOG_NOTICE, localize_text("started new pid:%s", $new_pid), LOG_PREFIX_PKG_HAPROXY);
 
 		$syslogmessage = "";
 		foreach($output as $line) {
@@ -2581,7 +2584,7 @@ function haproxy_check_run($reload) {
 			$syslogmessage .= str_replace("\n"," ",$line);
 		}
 		if (!empty($syslogmessage)) {
-			syslog(LOG_NOTICE, "haproxy: startup error output!: {$syslogmessage}");
+			logger(LOG_NOTICE, localize_text("startup error output!: %s", $syslogmessage), LOG_PREFIX_PKG_HAPROXY);
 		}
 
 	} else {
@@ -2881,6 +2884,7 @@ function haproxy_get_cert_acls($cert, $usealternativenames = false) {
 		$cert_cn_regex = "^{$cert_cn_regex}(:([0-9]){1,5})?$";// match both with and without port.
 
 		$acl_item['descr'] = "Certificate ACL matches: {$cert_cn}";
+		// TODO: fix unused variables
 		//$aclname_add = $usealternativenames ? "_{$i}" : "";
 		$acl_item['ref'] = array('name' => "{$aclname}_{$descr}{$aclname_add}",'expression' => 'host_regex', 'value' => $cert_cn_regex, 'certacl' => true);
 

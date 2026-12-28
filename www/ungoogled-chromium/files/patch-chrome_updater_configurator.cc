@@ -1,6 +1,6 @@
---- chrome/updater/configurator.cc.orig	2025-09-10 13:22:16 UTC
+--- chrome/updater/configurator.cc.orig	2026-02-15 10:01:45 UTC
 +++ chrome/updater/configurator.cc
-@@ -105,7 +105,7 @@ Configurator::Configurator(scoped_refptr<UpdaterPrefs>
+@@ -91,7 +91,7 @@ Configurator::Configurator(scoped_refptr<UpdaterPrefs>
          return std::nullopt;
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
        }()) {

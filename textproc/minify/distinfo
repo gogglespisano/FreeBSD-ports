@@ -1,5 +1,5 @@
-TIMESTAMP = 1757436433
-SHA256 (go/textproc_minify/minify-v2.24.3/v2.24.3.mod) = 584311c352a335508a4e320ce469d7c6714e3e78e6aeb7c3fdd4ed881dd052fc
-SIZE (go/textproc_minify/minify-v2.24.3/v2.24.3.mod) = 463
-SHA256 (go/textproc_minify/minify-v2.24.3/v2.24.3.zip) = cad719cf43eccb55f8422099f78a39453cae6bb7b3ae391ab9789337f2765da8
-SIZE (go/textproc_minify/minify-v2.24.3/v2.24.3.zip) = 7869216
+TIMESTAMP = 1765895692
+SHA256 (go/textproc_minify/minify-v2.24.8/v2.24.8.mod) = 0e39e1ce59a68b6f4065d864dfe932775c54d71be2da5d496d82ffca40e8df0a
+SIZE (go/textproc_minify/minify-v2.24.8/v2.24.8.mod) = 465
+SHA256 (go/textproc_minify/minify-v2.24.8/v2.24.8.zip) = 225833baf1e323b7aeeab3fe88531fa32754d64331fe654c2f2a0f83a66cae37
+SIZE (go/textproc_minify/minify-v2.24.8/v2.24.8.zip) = 7884495

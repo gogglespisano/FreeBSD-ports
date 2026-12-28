@@ -1,6 +1,5 @@
 /etc/bogons
 /etc/bogonsv6
-/etc/dh-parameters.1024
 /etc/dh-parameters.2048
 /etc/dh-parameters.3072
 /etc/dh-parameters.4096
@@ -105,6 +104,7 @@
 @(,,755) /etc/rc.backup_captiveportal.sh
 @(,,755) /etc/rc.backup_dhcpleases.sh
 @(,,755) /etc/rc.backup_logs.sh
+@(,,755) /etc/rc.backup_packages_data.sh
 @(,,755) /etc/rc.backup_rrd.sh
 @(,,755) /etc/rc.banner
 @(,,755) /etc/rc.bootup
@@ -114,8 +114,6 @@
 @(,,755) /etc/rc.carpmaster
 @(,,755) /etc/rc.checkclock
 /etc/rc.conf
-/etc/rc.d/etcmfs
-/etc/rc.d/varmfs
 @(,,755) /etc/rc.disable_hdd_apm
 @(,,755) /etc/rc.dumpon
 @(,,755) /etc/rc.dyndns.update

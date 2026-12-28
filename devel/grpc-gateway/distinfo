@@ -1,5 +1,5 @@
-TIMESTAMP = 1755763715
-SHA256 (go/devel_grpc-gateway/grpc-gateway-v2.27.2/v2.27.2.mod) = 3ae455451cc79d3453a51cd9286bc7a7ce54fc3606089f46fc789e1226d48981
-SIZE (go/devel_grpc-gateway/grpc-gateway-v2.27.2/v2.27.2.mod) = 682
-SHA256 (go/devel_grpc-gateway/grpc-gateway-v2.27.2/v2.27.2.zip) = 6dae1ad81ee4d0941b9eee20d0899886c32747de8c71565a7310a039d81e13be
-SIZE (go/devel_grpc-gateway/grpc-gateway-v2.27.2/v2.27.2.zip) = 1151455
+TIMESTAMP = 1771759117
+SHA256 (go/devel_grpc-gateway/grpc-gateway-v2.28.0/v2.28.0.mod) = 3ab0b3ec9ac8368213c9c9275f10af85dafb3ca8286b0e66b847ad806cf65f78
+SIZE (go/devel_grpc-gateway/grpc-gateway-v2.28.0/v2.28.0.mod) = 683
+SHA256 (go/devel_grpc-gateway/grpc-gateway-v2.28.0/v2.28.0.zip) = a8cd8e77d733dbf48594cc74ebc41e7a9af65d4d760c3f8d6000e9ccc840dca1
+SIZE (go/devel_grpc-gateway/grpc-gateway-v2.28.0/v2.28.0.zip) = 1235170

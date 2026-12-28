@@ -1,6 +1,6 @@
 PORTNAME=	ola
 DISTVERSION=	0.10.9
-PORTREVISION=	10
+PORTREVISION=	11
 CATEGORIES=	misc
 MASTER_SITES=	https://github.com/OpenLightingProject/ola/releases/download/${DISTVERSION}/
 
@@ -14,9 +14,6 @@ WWW=		https://www.openlighting.org/ola/ \
 		https://github.com/OpenLightingProject/ola
 
 LICENSE=	GPLv2+
-
-BROKEN_FreeBSD_14=	Fails to build, error: implicit instantiation of undefined template 'std::char_traits<unsigned char>'
-BROKEN_FreeBSD_13=	Fails to build, error: implicit instantiation of undefined template 'std::char_traits<unsigned char>'
 
 LIB_DEPENDS=	libavahi-common.so:net/avahi-app \
 		libftdi1.so:devel/libftdi1 \

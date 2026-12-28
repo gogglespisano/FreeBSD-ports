@@ -1,6 +1,6 @@
 PORTNAME=	cargo-hack
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.6.37
+DISTVERSION=	0.6.43
 PORTREVISION=	1
 CATEGORIES=	devel
 
@@ -18,69 +18,55 @@ USES=		cargo
 USE_GITHUB=	yes
 GH_ACCOUNT=	taiki-e
 
-CARGO_CRATES=	anyhow-1.0.99 \
+CARGO_CRATES=	anyhow-1.0.102 \
 		autocfg-1.5.0 \
-		bitflags-2.9.3 \
-		build-context-0.1.3 \
-		cargo-config2-0.1.35 \
-		cfg-if-1.0.3 \
+		bitflags-2.11.0 \
+		block2-0.6.2 \
+		build-context-0.1.4 \
+		cargo-config2-0.1.43 \
+		cfg-if-1.0.4 \
 		cfg_aliases-0.2.1 \
-		ctrlc-3.4.7 \
-		easy-ext-1.0.2 \
+		ctrlc-3.5.2 \
+		dispatch2-0.3.1 \
+		easy-ext-1.0.3 \
 		equivalent-1.0.2 \
-		errno-0.3.13 \
+		errno-0.3.14 \
 		fastrand-2.3.0 \
-		fs-err-3.1.1 \
-		hashbrown-0.15.5 \
-		indexmap-2.11.0 \
-		itoa-1.0.15 \
-		lexopt-0.3.1 \
-		libc-0.2.175 \
-		linux-raw-sys-0.9.4 \
-		memchr-2.7.5 \
-		nix-0.30.1 \
+		fs-err-3.3.0 \
+		hashbrown-0.16.1 \
+		indexmap-2.13.0 \
+		itoa-1.0.17 \
+		lexopt-0.3.2 \
+		libc-0.2.183 \
+		linux-raw-sys-0.12.1 \
+		memchr-2.8.0 \
+		nix-0.31.2 \
+		objc2-0.6.4 \
+		objc2-encode-4.1.0 \
 		once_cell-1.21.3 \
-		proc-macro2-1.0.101 \
-		quote-1.0.40 \
-		rustix-1.0.8 \
-		ryu-1.0.20 \
+		proc-macro2-1.0.106 \
+		quote-1.0.45 \
+		rustix-1.1.4 \
 		same-file-1.0.6 \
-		serde-1.0.219 \
-		serde_derive-1.0.219 \
-		serde_json-1.0.143 \
-		serde_spanned-1.0.0 \
-		syn-2.0.106 \
-		tempfile-3.21.0 \
+		serde-1.0.228 \
+		serde_core-1.0.228 \
+		serde_derive-1.0.228 \
+		serde_json-1.0.149 \
+		serde_spanned-1.0.4 \
+		syn-2.0.117 \
+		tempfile-3.27.0 \
 		termcolor-1.4.1 \
-		toml-0.9.5 \
-		toml_datetime-0.7.0 \
-		toml_edit-0.23.4 \
-		toml_parser-1.0.2 \
-		toml_writer-1.0.2 \
-		unicode-ident-1.0.18 \
-		winapi-util-0.1.10 \
-		windows-link-0.1.3 \
-		windows-sys-0.59.0 \
-		windows-sys-0.60.2 \
-		windows-targets-0.52.6 \
-		windows-targets-0.53.3 \
-		windows_aarch64_gnullvm-0.52.6 \
-		windows_aarch64_gnullvm-0.53.0 \
-		windows_aarch64_msvc-0.52.6 \
-		windows_aarch64_msvc-0.53.0 \
-		windows_i686_gnu-0.52.6 \
-		windows_i686_gnu-0.53.0 \
-		windows_i686_gnullvm-0.52.6 \
-		windows_i686_gnullvm-0.53.0 \
-		windows_i686_msvc-0.52.6 \
-		windows_i686_msvc-0.53.0 \
-		windows_x86_64_gnu-0.52.6 \
-		windows_x86_64_gnu-0.53.0 \
-		windows_x86_64_gnullvm-0.52.6 \
-		windows_x86_64_gnullvm-0.53.0 \
-		windows_x86_64_msvc-0.52.6 \
-		windows_x86_64_msvc-0.53.0 \
-		winnow-0.7.13 \
+		toml-1.0.6+spec-1.1.0 \
+		toml_datetime-1.0.0+spec-1.1.0 \
+		toml_edit-0.25.4+spec-1.1.0 \
+		toml_parser-1.0.9+spec-1.1.0 \
+		toml_writer-1.0.6+spec-1.1.0 \
+		unicode-ident-1.0.24 \
+		winapi-util-0.1.11 \
+		windows-link-0.2.1 \
+		windows-sys-0.61.2 \
+		winnow-0.7.15 \
+		zmij-1.0.21 \
 		test-helper@git+https://github.com/taiki-e/test-helper.git?rev=f38a7f5\#f38a7f5895cb5f562195c6116cffc139d712acf5
 
 PLIST_FILES=	bin/${PORTNAME}

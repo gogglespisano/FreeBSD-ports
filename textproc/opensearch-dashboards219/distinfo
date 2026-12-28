@@ -1,5 +1,5 @@
-TIMESTAMP = 1746944520
-SHA256 (opensearch-dashboards-2.19.1-linux-arm64.tar.gz) = b73be280109669a412de8e620dc1090c02850f3675bb89e56ff6d1031dd1847c
-SIZE (opensearch-dashboards-2.19.1-linux-arm64.tar.gz) = 348067725
-SHA256 (opensearch-dashboards-2.19.1-linux-x64.tar.gz) = 3981a0bde67bf81b7c32541dff3965b0f7d341a0af0951b73767eab6ccf56261
-SIZE (opensearch-dashboards-2.19.1-linux-x64.tar.gz) = 348191923
+TIMESTAMP = 1768529519
+SHA256 (opensearch-dashboards-2.19.4-linux-arm64.tar.gz) = 1ca2797243aa3b6fd9b3137a6283aae870c1bca5c5f3c4d06453ca4cc2b7d60d
+SIZE (opensearch-dashboards-2.19.4-linux-arm64.tar.gz) = 353692521
+SHA256 (opensearch-dashboards-2.19.4-linux-x64.tar.gz) = cf3ad1678c21e6b8d25af4fd5aa4a21093f82ec0ab2f3c5eb10199cb99383a10
+SIZE (opensearch-dashboards-2.19.4-linux-x64.tar.gz) = 353851126

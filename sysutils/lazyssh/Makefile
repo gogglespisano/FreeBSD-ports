@@ -1,9 +1,10 @@
 PORTNAME=	lazyssh
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.2.1
+DISTVERSION=	0.3.0
+PORTREVISION=	7
 CATEGORIES=	sysutils
 
-MAINTAINER=	nxjoseph@protonmail.com
+MAINTAINER=	nxjoseph@FreeBSD.org
 COMMENT=	Terminal-based interactive SSH Manager to manage your servers
 WWW=		https://github.com/Adembc/lazyssh \
 		https://pkg.go.dev/github.com/Adembc/lazyssh
@@ -15,7 +16,7 @@ USES=		go:modules
 
 GO_MODULE=	github.com/Adembc/${PORTNAME}
 GO_TARGET=	./cmd:${PORTNAME}
-GO_BUILDFLAGS=	-ldflags="-X main.version=${DISTVERSIONFULL} -X main.gitCommit=b7fb586"
+GO_BUILDFLAGS=	-ldflags="-X main.version=${DISTVERSIONFULL} -X main.gitCommit=460bb0f"
 
 PLIST_FILES=	bin/${PORTNAME}
 

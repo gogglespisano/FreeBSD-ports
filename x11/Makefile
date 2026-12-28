@@ -79,7 +79,6 @@
     SUBDIR += elementary-terminal
     SUBDIR += emprint
     SUBDIR += erun
-    SUBDIR += eterm
     SUBDIR += evilvte
     SUBDIR += evtest
     SUBDIR += eww
@@ -94,6 +93,7 @@
     SUBDIR += fuzzel
     SUBDIR += gbsddialog
     SUBDIR += gdm
+    SUBDIR += ghostty
     SUBDIR += glcapsviewer
     SUBDIR += gmrun
     SUBDIR += gnome
@@ -128,16 +128,19 @@
     SUBDIR += habak
     SUBDIR += hamclock
     SUBDIR += hhpc
+    SUBDIR += histui
     SUBDIR += hs-xmobar
     SUBDIR += hsetroot
     SUBDIR += hybrid-bar
     SUBDIR += hyprcursor
     SUBDIR += hypridle
-    SUBDIR += hyprland-qtutils
+    SUBDIR += hyprland-guiutils
+    SUBDIR += hyprlauncher
     SUBDIR += hyprlock
     SUBDIR += hyprls
     SUBDIR += hyprpaper
     SUBDIR += hyprpicker
+    SUBDIR += hyprshutdown
     SUBDIR += hyprviz
     SUBDIR += i3bar-river
     SUBDIR += i3blocks
@@ -302,6 +305,12 @@
     SUBDIR += nvidia-driver-390
     SUBDIR += nvidia-driver-470
     SUBDIR += nvidia-driver-devel
+    SUBDIR += nvidia-kmod
+    SUBDIR += nvidia-kmod-304
+    SUBDIR += nvidia-kmod-340
+    SUBDIR += nvidia-kmod-390
+    SUBDIR += nvidia-kmod-470
+    SUBDIR += nvidia-kmod-devel
     SUBDIR += nvidia-settings
     SUBDIR += nvidia-xconfig
     SUBDIR += nwg-bar
@@ -334,6 +343,7 @@
     SUBDIR += plasma6-kglobalacceld
     SUBDIR += plasma6-kscreen
     SUBDIR += plasma6-kwayland
+    SUBDIR += plasma6-kwayland-integration
     SUBDIR += plasma6-layer-shell-qt
     SUBDIR += plasma6-libkscreen
     SUBDIR += plasma6-libplasma
@@ -367,6 +377,7 @@
     SUBDIR += qt5-qev
     SUBDIR += qt5-x11extras
     SUBDIR += qterminal
+    SUBDIR += quickshell
     SUBDIR += remontoire
     SUBDIR += rendercheck
     SUBDIR += rgb
@@ -377,14 +388,12 @@
     SUBDIR += rofi-emoji
     SUBDIR += rofi-file-browser-extended
     SUBDIR += rofi-pass
-    SUBDIR += rofi-wayland
     SUBDIR += roxterm
     SUBDIR += rsibreak
     SUBDIR += rubygem-gnome
     SUBDIR += runner
     SUBDIR += rxvt-unicode
     SUBDIR += sakura
-    SUBDIR += salut
     SUBDIR += sandbar
     SUBDIR += sbxkb
     SUBDIR += screen-message
@@ -462,6 +471,7 @@
     SUBDIR += wallutils
     SUBDIR += wapanel
     SUBDIR += watershot
+    SUBDIR += waveterm
     SUBDIR += way-displays
     SUBDIR += waybar
     SUBDIR += waycheck
@@ -482,6 +492,7 @@
     SUBDIR += wl-clipboard
     SUBDIR += wl-kbptr
     SUBDIR += wl-mirror
+    SUBDIR += wleave
     SUBDIR += wlogout
     SUBDIR += wlopm
     SUBDIR += wlr-randr
@@ -600,6 +611,8 @@
     SUBDIR += xkeycaps
     SUBDIR += xkeywrap
     SUBDIR += xkill
+    SUBDIR += xlibre
+    SUBDIR += xlibre-minimal
     SUBDIR += xload
     SUBDIR += xloadimage
     SUBDIR += xlockmore
@@ -678,7 +691,6 @@
     SUBDIR += xwatchwin
     SUBDIR += xwayland-run
     SUBDIR += xwayland-satellite
-    SUBDIR += xwaylandvideobridge
     SUBDIR += xwd
     SUBDIR += xwininfo
     SUBDIR += xwinwrap

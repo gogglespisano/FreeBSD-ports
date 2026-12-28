@@ -1,14 +1,15 @@
 # Based on the graphics/ilmbase port that was done by: nork@FreeBSD.org
 
 PORTNAME=	Imath
-PORTVERSION=	3.2.1
+PORTVERSION=	3.2.2
+PORTREVISION=	2
 CATEGORIES=	math devel graphics
 MASTER_SITES=	https://github.com/AcademySoftwareFoundation/${PORTNAME}/releases/download/v${PORTVERSION}/ \
 		LOCAL/mandree/
 # to verify: 'make makesum' and download .sigstore.json to working directory, then:
 # sigstore verify github --cert-identity \
-# https://github.com/AcademySoftwareFoundation/Imath/.github/workflows/release-sign.yml@refs/tags/v3.2.1 \
-# /usr/ports/distfiles/Imath-3.2.1.tar.gz --bundle Imath-3.2.1.tar.gz.sigstore.json
+# https://github.com/AcademySoftwareFoundation/Imath/.github/workflows/release-sign.yml@refs/tags/v3.2.2 \
+# /usr/ports/distfiles/Imath-3.2.2.tar.gz --bundle Imath-3.2.2.tar.gz.sigstore.json
 
 MAINTAINER=	mandree@FreeBSD.org
 COMMENT=	C++/Python lib of 2D/3D vector, matrix, math ops for computer graphics
@@ -32,6 +33,7 @@ PLIST_SUB=	MAJORVER=${_MAJORVER} \
 PORTDOCS=	README.md
 
 OPTIONS_DEFINE=	DOCS LARGE_STACK PYTHON
+OPTIONS_DEFAULT=DOCS PYTHON
 OPTIONS_SUB=	yes
 
 LARGE_STACK_DESC=	Enable sys-dependent large stack optimizations

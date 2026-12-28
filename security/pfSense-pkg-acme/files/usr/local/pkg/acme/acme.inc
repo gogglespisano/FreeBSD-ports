@@ -20,6 +20,24 @@
  */
 
 namespace { // global code
+	/* Temporary stopgap until all releases have new logger and localize_text */
+	if (!function_exists('logger')) {
+		function logger($priority, $message, $prefix = null) {
+			if (isset($prefix)) {
+				$message = "[{$prefix}] {$message}";
+			}
+			syslog($priority, $message);
+		}
+	}
+	if (!function_exists('localize_text')) {
+		function localize_text(...$args) {
+			$arg0_len = strlen($args[0]);
+			if (($arg0_len > 0) && ($arg0_len < 4096)) {
+				$args[0] = gettext($args[0]);
+			}
+			return (count($args) == 1) ? $args[0] : sprintf(...$args);
+		}
+	}
 	/* Write an ACME certificates to the filesystem. */
 	function acme_write_certificate($certref) {
 		$prefix = '/conf/acme';
@@ -157,7 +175,8 @@ require_once("acme_utils.inc");
 require_once("acme_sh.inc");
 require_once("acme/acme_serverconnectors.inc");
 
-$d_acmeconfdirty_path = $g['varrun_path'] . "/acme.conf.dirty";
+define('LOG_PREFIX_PKG_ACME', 'ACME');
+
 #region global array item definitions..
 // <editor-fold desc="global array item definitions">
 
@@ -168,20 +187,12 @@ $a_enabledisable['disable'] = array('name' => 'Disabled');
 global $a_acmeserver;
 $a_acmeserver = array();
 $a_acmeserver['letsencrypt-staging-2'] = [
-	'name' => "Let's Encrypt Staging ACME v2 (For TESTING purposes)",
+	'name' => "Let's Encrypt Staging (For TESTING purposes)",
 	'url' => 'https://acme-staging-v02.api.letsencrypt.org/directory'
 ];
 $a_acmeserver['letsencrypt-production-2'] = [
-	'name' => "Let's Encrypt Production ACME v2 (Applies rate limits to certificate requests)",
+	'name' => "Let's Encrypt Production (Applies rate limits to certificate requests)",
 	'url' => 'https://acme-v02.api.letsencrypt.org/directory'
-];
-$a_acmeserver['buypass-staging'] = [
-	'name' => "BuyPass Staging (For TESTING purposes)",
-	'url' => 'https://api.test4.buypass.no/acme/directory'
-];
-$a_acmeserver['buypass-production'] = [
-	'name' => "BuyPass Production ACME v1 (Applies rate limits to certificate requests)",
-	'url' => 'https://api.buypass.com/acme/directory'
 ];
 $a_acmeserver['zerossl-production'] = [
 	'name' => "ZeroSSL Production (Applies rate limits to certificate requests)",
@@ -196,12 +207,16 @@ $a_acmeserver['sslcom-ecc-production'] = [
 	'url' => 'https://acme.ssl.com/sslcom-dv-ecc'
 ];
 $a_acmeserver['google-staging'] = [
-	'name' => "Google ACMEv2 Staging (For TESTING purposes)",
+	'name' => "Google Staging (For TESTING purposes)",
 	'url' => 'https://dv.acme-v02.test-api.pki.goog/directory'
 ];
 $a_acmeserver['google-production'] = [
-	'name' => "Google Production ACME v2 (Applies rate limits to certificate requests)",
+	'name' => "Google Production (Applies rate limits to certificate requests)",
 	'url' => 'https://dv.acme-v02.api.pki.goog/directory'
+];
+$a_acmeserver['actalis'] = [
+	'name' => "Actalis (Free certificates may only have the doimain and www subdomain. No wildcards.)",
+	'url' => 'https://acme-api.actalis.com/acme/directory'
 ];
 /*$a_acmeserver['dummy'] = [
 	'name' => "dummy",
@@ -1276,6 +1291,47 @@ $acme_domain_validation_method['dns_edgecenter'] = [
 		],
 	]
 ];
+$acme_domain_validation_method['dns_efficientip'] = [
+	'name' => 'DNS-EfficientIP',
+	'fields' => [
+		'EfficientIP_Token_Key' => [
+			'name' => 'efficientip_token_key',
+			'description' => 'API Token Key (prefered authentication)',
+			'columnheader' => 'API Key',
+			'type' => 'password',
+		],
+		'EfficientIP_Token_Secret' => [
+			'name' => 'efficientip_token_secret',
+			'description' => 'API Token Secret (required for API Key)',
+			'columnheader' => 'API Secret',
+			'type' => 'password',
+		],
+		'EfficientIP_Creds' => [
+			'name' => 'efficientip_creds',
+			'description' => 'HTTP Basic Authentication in username:password form (alternate auth)',
+			'columnheader' => 'HTTP Auth',
+			'type' => 'password',
+		],
+		'EfficientIP_Server' => [
+			'name' => 'efficientip_server',
+			'description' => 'EfficientIP SOLIDserver Management IP address or FQDN',
+			'columnheader' => 'Server',
+			'type' => 'textbox',
+		],
+		'EfficientIP_DNS_Name' => [
+			'name' => 'efficientip_dns_name',
+			'description' => 'Name of the DNS smart or server hosting the zone. Optional.',
+			'columnheader' => 'DNS Name',
+			'type' => 'textbox',
+		],
+		'EfficientIP_View' => [
+			'name' => 'efficientip_view',
+			'description' => 'Name of the DNS view hosting the zone. Optional.',
+			'columnheader' => 'DNS View',
+			'type' => 'textbox',
+		],
+	]
+];
 $acme_domain_validation_method['dns_euserv'] = [
 	'name' => 'DNS-Euserv.eu',
 	'fields' => [
@@ -1439,6 +1495,35 @@ $acme_domain_validation_method['dns_hetzner'] = [
 		],
 	]
 ];
+$acme_domain_validation_method['dns_hetznercloud'] = [
+	'name' => 'DNS-Hetzner Cloud DNS',
+	'fields' => [
+		'HETZNER_TOKEN' => [
+			'name' => 'hetzner_token',
+			'description' => 'Hetzner Cloud DNS API Token (required)',
+			'columnheader' => 'API Token',
+			'type' => 'password',
+		],
+		'HETZNER_TTL' => [
+			'name' => 'hetzner_ttl',
+			'description' => 'Custom TTL for new TXT rrsets (default 120)',
+			'columnheader' => 'TTL',
+			'type' => 'textbox',
+		],
+		'HETZNER_API' => [
+			'name' => 'hetzner_api',
+			'description' => 'Override API endpoint (default https://api.hetzner.cloud/v1)',
+			'columnheader' => 'API URL',
+			'type' => 'textbox',
+		],
+		'HETZNER_MAX_ATTEMPTS' => [
+			'name' => 'hetzner_max_attempts',
+			'description' => 'Number of 1s polls to wait for async actions (default 120)',
+			'columnheader' => 'Max Polls',
+			'type' => 'textbox',
+		],
+	]
+];
 $acme_domain_validation_method['dns_hexonet'] = [
 	'name' => 'DNS-Hexonet',
 	'fields' => [
@@ -1453,6 +1538,35 @@ $acme_domain_validation_method['dns_hexonet'] = [
 			'description' => 'Hexonet Password',
 			'columnheader' => 'Password',
 			'type' => 'password',
+		],
+	]
+];
+$acme_domain_validation_method['dns_hostup'] = [
+	'name' => 'DNS-HostUp',
+	'fields' => [
+		'HOSTUP_API_KEY' => [
+			'name' => 'hostup_api_key',
+			'description' => 'HostUp API key. Required. Must have read:dns + write:dns + read:domains scopes.',
+			'columnheader' => 'API Key',
+			'type' => 'password',
+		],
+		'HOSTUP_API_BASE' => [
+			'name' => 'hostup_api_base',
+			'description' => 'Optional. Override API base URL (default: https://cloud.hostup.se/api).',
+			'columnheader' => 'API URL',
+			'type' => 'textbox',
+		],
+		'HOSTUP_TTL' => [
+			'name' => 'hostup_ttl',
+			'description' => 'Optional. TTL for TXT records (default: 60 seconds).',
+			'columnheader' => 'TTL',
+			'type' => 'textbox',
+		],
+		'HOSTUP_ZONE_ID' => [
+			'name' => 'hostup_zone_id',
+			'description' => 'Optional. Force a specific zone ID (skip auto-detection).',
+			'columnheader' => 'Zone ID',
+			'type' => 'textbox',
 		],
 	]
 ];
@@ -1543,6 +1657,23 @@ $acme_domain_validation_method['dns_infoblox'] = [
 			'name' => 'infoblox_view',
 			'description' => 'Infoblox DNS View name, or enter "default"',
 			'columnheader' => 'View',
+			'type' => 'textbox',
+		],
+	]
+];
+$acme_domain_validation_method['dns_infoblox_uddi'] = [
+	'name' => 'DNS-Infoblox UDDI',
+	'fields' => [
+		'Infoblox_UDDI_Key' => [
+			'name' => 'infoblox_uddi_key',
+			'description' => 'API Key for Infoblox UDDI',
+			'columnheader' => 'API Key',
+			'type' => 'password',
+		],
+		'Infoblox_Portal' => [
+			'name' => 'infoblox_portal',
+			'description' => 'Portal URL, e.g. "csp.infoblox.com" or "csp.eu.infoblox.com"',
+			'columnheader' => 'URL',
 			'type' => 'textbox',
 		],
 	]
@@ -1779,8 +1910,8 @@ $acme_domain_validation_method['dns_la'] = [
 			'columnheader' => 'ID',
 			'type' => 'textbox',
 		],
-		'LA_Key' => [
-			'name' => 'la_key',
+		'LA_Sk' => [
+			'name' => 'la_sk',
 			'description' => 'Key',
 			'columnheader' => 'Key',
 			'type' => 'password',
@@ -1885,6 +2016,23 @@ $acme_domain_validation_method['dns_miab'] = [
 			'description' => 'MailinaBox Server',
 			'columnheader' => 'Server',
 			'type' => 'textbox',
+		],
+	]
+];
+$acme_domain_validation_method['dns_mgwm'] = [
+	'name' => 'DNS-mgw-media.de',
+	'fields' => [
+		'MGWM_CUSTOMER' => [
+			'name' => 'mgwm_customer',
+			'description' => 'MGWM Username',
+			'columnheader' => 'Username',
+			'type' => 'textbox',
+		],
+		'MGWM_API_HASH' => [
+			'name' => 'mgwm_api_hash',
+			'description' => 'MGWM API Hash',
+			'columnheader' => 'API Hash',
+			'type' => 'password',
 		],
 	]
 ];
@@ -2407,6 +2555,23 @@ $acme_domain_validation_method['dns_pdns'] = [
 		],
 	]
 ];
+$acme_domain_validation_method['dns_qc'] = [
+	'name' => 'DNS-QUIC.cloud',
+	'fields' => [
+		'QC_API_KEY' => [
+			'name' => 'qc_api_key',
+			'description' => 'QC API Key',
+			'columnheader' => 'API Key',
+			'type' => 'password',
+		],
+		'QC_API_EMAIL' => [
+			'name' => 'qc_api_email',
+			'description' => 'QC Account E-mail Address',
+			'columnheader' => 'E-mail',
+			'type' => 'textbox',
+		],
+	]
+];
 $acme_domain_validation_method['dns_rackcorp'] = [
 	'name' => 'DNS-RackCorp',
 	'fields' => [
@@ -2641,6 +2806,23 @@ $acme_domain_validation_method['dns_simply'] = [
 		],
 	]
 ];
+$acme_domain_validation_method['dns_sotoon'] = [
+	'name' => 'DNS-Sotoon.ir',
+	'fields' => [
+		'Sotoon_Token' => [
+			'name' => 'sotoon_token',
+			'description' => 'API Token',
+			'columnheader' => 'Token',
+			'type' => 'password',
+		],
+		'Sotoon_WorkspaceUUID' => [
+			'name' => 'sotoon_workspaceuuid',
+			'description' => 'Workspace UUID',
+			'columnheader' => 'UUID',
+			'type' => 'textbox',
+		],
+	]
+];
 $acme_domain_validation_method['dns_spaceship'] = [
 	'name' => 'DNS-Spaceship.com',
 	'fields' => [
@@ -2812,6 +2994,17 @@ $acme_domain_validation_method['dns_vercel'] = [
 			'name' => 'vercel_token',
 			'description' => 'Vercel Token',
 			'columnheader' => 'Token',
+			'type' => 'password',
+		],
+	]
+];
+$acme_domain_validation_method['dns_virakcloud'] = [
+	'name' => 'DNS-VirakCloud DNS API',
+	'fields' => [
+		'VIRAKCLOUD_API_TOKEN' => [
+			'name' => 'virakcloud_api_token',
+			'description' => 'VirakCloud API Bearer Token',
+			'columnheader' => 'API Token',
 			'type' => 'password',
 		],
 	]
@@ -3073,6 +3266,12 @@ $acme_newcertificateactions = array(
 // </editor-fold>
 #end
 
+$a_addressfamily = [
+	'' => [ 'name' => "OS Default" ],
+	'ipv4' => [ 'name' => "Force IPv4" ],
+	'ipv6' => [ 'name' => "Force IPv6" ]
+];
+
 $a_keylength = array();
 $a_keylength['2048'] = array('name' => "2048-bit RSA");
 $a_keylength['3072'] = array('name' => "3072-bit RSA");
@@ -3083,9 +3282,9 @@ $a_keylength['custom'] = array('name' => "Custom...");
 
 function set_cronjob() {
 	if (config_path_enabled('installedpackages/acme')) {
-		install_cron_job('/usr/local/pkg/acme/acme_command.sh "renewall" | /usr/bin/logger -t ACME 2>&1', true, "16", "3");
+		install_cron_job('/usr/local/pkg/acme/acme_command.sh "renewall" | sed "s/^/NOTICE /" | /usr/bin/logger -p user.notice -t ACME 2>&1', true, "16", "3");
 	} else {
-		install_cron_job('/usr/local/pkg/acme/acme_command.sh "renewall" | /usr/bin/logger -t ACME 2>&1', false);
+		install_cron_job('/usr/local/pkg/acme/acme_command.sh "renewall" | sed "s/^/NOTICE /" | /usr/bin/logger -p user.notice -t ACME 2>&1', false);
 	}
 }
 
@@ -3147,7 +3346,8 @@ function get_itembyname($a_array, $name) {
 	$i = 0;
 	if (is_array($a_array)) {
 		foreach ($a_array as $item) {
-			if ($item['name'] == $name) {
+			if (($item['name'] == $name) ||
+			    ($item['name'] == htmlspecialchars_decode($name))) {
 				return $i;
 			}
 			$i++;
@@ -3165,17 +3365,7 @@ function get_accountkey($name) {
 }
 
 function get_certificate_id($name) {
-	$a_certificates = config_get_path('installedpackages/acme/certificates/item');
-	$i = 0;
-	if (is_array($a_certificates)) {
-		foreach ($a_certificates as $certificate) {
-			if ($certificate['name'] == $name) {
-				return $i;
-			}
-			$i++;
-		}
-	}
-	return null;
+	return get_itembyname(config_get_path('installedpackages/acme/certificates/item', []), $name);
 }
 
 function get_certificate($name) {
@@ -3196,9 +3386,9 @@ function get_certificate($name) {
 		return $acmesh->generateDomainKey($domain, $keylength);
 	}
 
-	function registerAcmeAccountKey($name, $ca, $key, $email = "") {
+	function registerAcmeAccountKey($name, $ca, $key, $email = "", $eabkid = "", $eabhmac = "") {
 		$acmesh = new acme_sh($name, $ca, $email);
-		return $acmesh->registeraccount($key);
+		return $acmesh->registeraccount($key, $eabkid, $eabhmac);
 	}
 
 	function renew_all_certificates($force = false) {
@@ -3212,9 +3402,9 @@ function get_certificate($name) {
 			echo "Checking if renewal is needed for: {$certificate['name']}\n";
 			$res = issue_certificate($certificate['name'], $force);
 			if (!$res) {
-				$errmsg = "ACME, Failed to renew certificate for {$certificate['name']}";
-				syslog(LOG_WARNING, $errmsg);
-				$errors .= "{$errmsg}\n";
+				$errmsg = localize_text("Failed to renew certificate for %s", $certificate['name']);
+				logger(LOG_WARNING, $errmsg, LOG_PREFIX_PKG_ACME);
+				$errors .= LOG_PREFIX_PKG_ACME . " {$errmsg}\n";
 			}
 		}
 		if (!empty($errors)) {
@@ -3297,7 +3487,7 @@ function get_certificate($name) {
 		$cert['descr'] = "Acmecert: {$subject}";
 		ca_import($cert, $crt);
 		config_set_path('ca/', $cert);
-		syslog(LOG_NOTICE, "Acme, storing new CA: {$subject}");
+		logger(LOG_NOTICE, localize_text("storing new CA: %s", $subject), LOG_PREFIX_PKG_ACME);
 	}
 
 	function storeCertificateCer($certificatename, $keyfile, $cerfile, $fullchainfile) {
@@ -3320,7 +3510,7 @@ function get_certificate($name) {
 		}
 		foreach (config_get_path('cert', []) as $idx => $cert) {
 			if ($cert['descr'] == $certificatename) {
-				syslog(LOG_NOTICE, "Acme, storing new certificate: {$certificatename}");
+				logger(LOG_NOTICE, localize_text("storing new certificate: %s", $certificatename), LOG_PREFIX_PKG_ACME);
 				echo "\nupdate cert!";
 				cert_import($cert, $crt, $key);
 				config_set_path("cert/{$idx}", $cert);
@@ -3333,6 +3523,7 @@ function get_certificate($name) {
 	}
 
 	function issue_certificate($id, $force = false, $renew = false) {
+		require_once("certs.inc");
 		$result = true;
 		$certificate = get_certificate($id);
 		if (!$force) {
@@ -3341,22 +3532,48 @@ function get_certificate($name) {
 				return $result;
 			}
 
-			$renewafterdays = is_numericint($certificate['renewafter']) ? $certificate['renewafter'] : 60;
 			$timetorenew = false;
-			$now = new \DateTime();
-			$lastrenewal = new \DateTime();
-			$lastrenewal->setTimestamp($certificate['lastrenewal']);
-			$nextrenewal = $lastrenewal->add(new \DateInterval('P'.$renewafterdays.'D'));
-			if ($now >= $nextrenewal) {
+			/* Try to find corresponding certificate manager entry */
+			$certentry = lookup_cert_by_name($certificate['name']);
+			$certitem = $certentry['item'];
+			if ($certitem) {
+				/* Cert manager entry located */
+				$total_lifetime = cert_get_lifetime($certitem, false);
+				$expiredays = cert_get_lifetime($certitem, true);
+				if (($total_lifetime === null) ||
+				    ($expiredays === null)) {
+					/* Cannot read lifetimes, force renewal */
+					$timetorenew = true;
+				}
+				/* Renew at 2/3 lifetime */
+				$renewaldays = ceil($total_lifetime / 3) * 2;
+				/* If the user configured a renew after days value,
+				 * use it if it is sane.
+				 */
+				if (is_numericint($certificate['renewafter']) &&
+				    ($certificate['renewafter'] < $total_lifetime)) {
+					$renewaldays = $certificate['renewafter'];
+				}
+				/* Is it time to renew based on the remaining lifetime? */
+				$timetorenew = ($expiredays <= $renewaldays);
+			} else {
+				/* No cert entry, fall back to old logic */
+				$renewafterdays = is_numericint($certificate['renewafter']) ? $certificate['renewafter'] : 30;
+				$now = new \DateTime();
+				$lastrenewal = new \DateTime();
+				$lastrenewal->setTimestamp($certificate['lastrenewal']);
+				$nextrenewal = $lastrenewal->add(new \DateInterval('P'.$renewafterdays.'D'));
+				$timetorenew = ($now >= $nextrenewal);
+			}
+			if ($timetorenew) {
 				echo "## Its time to renew ##\n";
-				$timetorenew = true;
 			} else {
 				echo "Renewal number of days not yet reached.\n";
 			}
 		}
 
 		if ($timetorenew || $force) {
-			syslog(LOG_NOTICE, "Acme, renewing certificate: {$id}");
+			logger(LOG_NOTICE, localize_text("renewing certificate: %s", $id), LOG_PREFIX_PKG_ACME);
 			echo "Renewing certificate \n";
 			$domainstosign = array();
 			if (is_array($certificate) &&
@@ -3384,8 +3601,7 @@ function get_certificate($name) {
 					$domainstosign[] = $newdomain;
 					$envvariables = array();
 					if ($method == "dns_namecheap") {
-						# The function to find the default gateway changed on 2.5.0
-						$defgw = function_exists('route_get_default') ? route_get_default('inet') : getcurrentdefaultgatewayip('inet');
+						$defgw = route_get_default('inet');
 						$envvariables['NAMECHEAP_SOURCEIP'] = find_interface_ip(guess_interface_from_ip($defgw));
 					}
 					global $acme_domain_validation_method;
@@ -3411,6 +3627,10 @@ function get_certificate($name) {
 			echo "server: $acmeserver \n";
 
 			global $a_acmeserver;
+			if (!array_key_exists($acmeserver, $a_acmeserver)) {
+				echo "The ACME Server does not exist and cannot be used. Edit the account key and select a new ACME Server. Stopping.";
+				return false;
+			}
 			$url = $a_acmeserver[$acmeserver]['url'];
 			$certificatepsk = getCertificatePSK($url, $certificate, $domainstosign[0]->domainname);
 			$acmesh = new acme_sh($certificate['name'], $url, $email);
@@ -3418,6 +3638,8 @@ function get_certificate($name) {
 			$acmesh->dnssleep = $certificate['dnssleep'];
 			$acmesh->challengealias = $certificate['challengealias'];
 			$acmesh->preferredchain = $certificate['preferredchain'];
+			$acmesh->addressfamily = $certificate['addressfamily'];
+			$acmesh->certprofile = $certificate['certprofile'];
 			$result = $acmesh->signCertificate($action, $accountkey, $certificatepsk, $domainstosign, $envvariables);
 		}
 		return $result;

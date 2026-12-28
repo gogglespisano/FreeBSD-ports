@@ -1,6 +1,6 @@
---- ipc/ipc_channel.h.orig	2025-09-10 13:22:16 UTC
+--- ipc/ipc_channel.h.orig	2026-02-15 10:01:45 UTC
 +++ ipc/ipc_channel.h
-@@ -199,7 +199,7 @@ class COMPONENT_EXPORT(IPC) Channel : public Sender {
+@@ -168,7 +168,7 @@ class COMPONENT_EXPORT(IPC) Channel final
    // Generates a channel ID that's non-predictable and unique.
    static std::string GenerateUniqueRandomChannelID();
  

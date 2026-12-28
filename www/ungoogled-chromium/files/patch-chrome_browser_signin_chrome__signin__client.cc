@@ -1,6 +1,6 @@
---- chrome/browser/signin/chrome_signin_client.cc.orig	2025-09-10 13:22:16 UTC
+--- chrome/browser/signin/chrome_signin_client.cc.orig	2026-02-15 10:01:45 UTC
 +++ chrome/browser/signin/chrome_signin_client.cc
-@@ -162,7 +162,7 @@ signin_metrics::ProfileSignout kAlwaysAllowedSignoutSo
+@@ -165,7 +165,7 @@ signin_metrics::ProfileSignout kAlwaysAllowedSignoutSo
  std::string HatsSurveyTriggerForAccessPoint(
      signin_metrics::AccessPoint access_point) {
    switch (access_point) {

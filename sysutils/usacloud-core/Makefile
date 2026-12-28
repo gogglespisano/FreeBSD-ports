@@ -1,6 +1,5 @@
 PORTNAME=	usacloud
-PORTREVISION=	7
-#PORTREVISION=	Use PORTREVISION in Makefile.version instead
+PORTREVISION=	3
 CATEGORIES=	sysutils
 PKGNAMESUFFIX=	-core
 

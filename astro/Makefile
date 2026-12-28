@@ -3,6 +3,7 @@
     SUBDIR += accrete
     SUBDIR += astrometry
     SUBDIR += astroterm
+    SUBDIR += calceph
     SUBDIR += calcmysky
     SUBDIR += celestia
     SUBDIR += celestia-gtk
@@ -81,6 +82,7 @@
     SUBDIR += phoon
     SUBDIR += pngphoon
     SUBDIR += pp3
+    SUBDIR += py-alerce
     SUBDIR += py-astlib
     SUBDIR += py-astral
     SUBDIR += py-astroML
@@ -103,6 +105,7 @@
     SUBDIR += py-pymeeus
     SUBDIR += py-pymetar
     SUBDIR += py-pysofa
+    SUBDIR += py-pysolar
     SUBDIR += py-pytest-astropy
     SUBDIR += py-pytest-astropy-header
     SUBDIR += py-pyvo

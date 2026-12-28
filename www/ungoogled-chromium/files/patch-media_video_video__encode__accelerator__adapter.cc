@@ -1,8 +1,8 @@
---- media/video/video_encode_accelerator_adapter.cc.orig	2025-09-10 13:22:16 UTC
+--- media/video/video_encode_accelerator_adapter.cc.orig	2026-03-15 18:32:51 UTC
 +++ media/video/video_encode_accelerator_adapter.cc
-@@ -467,7 +467,7 @@ void VideoEncodeAcceleratorAdapter::InitializeOnAccele
+@@ -468,7 +468,7 @@ void VideoEncodeAcceleratorAdapter::InitializeOnAccele
+ #endif  // BUILDFLAG(USE_PROPRIETARY_CODECS)
  
-   auto format = PIXEL_FORMAT_I420;
    auto storage_type = VideoEncodeAccelerator::Config::StorageType::kShmem;
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)

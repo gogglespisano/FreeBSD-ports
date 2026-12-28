@@ -1,8 +1,8 @@
---- chrome/browser/profiles/profile_impl.cc.orig	2025-09-06 10:01:20 UTC
+--- chrome/browser/profiles/profile_impl.cc.orig	2026-03-13 06:02:14 UTC
 +++ chrome/browser/profiles/profile_impl.cc
-@@ -269,6 +269,10 @@
- #include "chrome/browser/safe_browsing/safe_browsing_service.h"
- #endif
+@@ -266,6 +266,10 @@
+ #include "chrome/browser/themes/theme_service_factory.h"
+ #endif  // !BUILDFLAG(IS_ANDROID)
  
 +#if BUILDFLAG(IS_BSD)
 +#include "sandbox/policy/sandbox.h"
@@ -20,7 +20,7 @@
      ProfileManager* profile_manager = g_browser_process->profile_manager();
      ProfileAttributesEntry* entry =
          profile_manager->GetProfileAttributesStorage()
-@@ -886,7 +890,17 @@ void ProfileImpl::DoFinalInit(CreateMode create_mode) 
+@@ -874,7 +878,17 @@ void ProfileImpl::DoFinalInit(CreateMode create_mode) 
  }
  
  base::FilePath ProfileImpl::last_selected_directory() {

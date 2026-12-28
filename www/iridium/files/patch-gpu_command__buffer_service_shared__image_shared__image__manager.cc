@@ -1,9 +1,9 @@
---- gpu/command_buffer/service/shared_image/shared_image_manager.cc.orig	2025-09-11 13:19:19 UTC
+--- gpu/command_buffer/service/shared_image/shared_image_manager.cc.orig	2026-02-16 10:45:29 UTC
 +++ gpu/command_buffer/service/shared_image/shared_image_manager.cc
-@@ -760,7 +760,7 @@ bool SharedImageManager::SupportsScanoutImages() {
+@@ -624,7 +624,7 @@ bool SharedImageManager::SupportsScanoutImages() {
    return true;
  #elif BUILDFLAG(IS_ANDROID)
-   return base::AndroidHardwareBufferCompat::IsSupportAvailable();
+   return true;
 -#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA)
 +#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_BSD)
    return supports_overlays_on_ozone_;

@@ -3,7 +3,7 @@
  * haproxy_global.php
  *
  * part of pfSense (https://www.pfsense.org)
- * Copyright (c) 2009-2025 Rubicon Communications, LLC (Netgate)
+ * Copyright (c) 2009-2026 Rubicon Communications, LLC (Netgate)
  * Copyright (c) 2013 PiBa-NL
  * Copyright (C) 2008 Remco Hoef <remcoverhoef@pfsense.com>
  * All rights reserved.
@@ -36,7 +36,6 @@ $sslcompatibilitymodes = array('auto' => 'Auto', 'modern' => 'Modern', 'intermed
 
 $none = array();
 $none['']['name'] = "Dont log";
-$a_sysloglevel = $a_sysloglevel;
 
 $fields_mailers = array();
 $fields_mailers[0]['name'] = "name";

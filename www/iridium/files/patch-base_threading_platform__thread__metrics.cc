@@ -1,6 +1,6 @@
---- base/threading/platform_thread_metrics.cc.orig	2025-09-11 13:19:19 UTC
+--- base/threading/platform_thread_metrics.cc.orig	2026-01-16 14:21:21 UTC
 +++ base/threading/platform_thread_metrics.cc
-@@ -26,7 +26,7 @@ PlatformThreadMetrics::CreateForCurrentThread() {
+@@ -54,7 +54,7 @@ PlatformThreadMetrics::CreateForCurrentThread() {
  }
  
  #elif BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_CHROMEOS) || \

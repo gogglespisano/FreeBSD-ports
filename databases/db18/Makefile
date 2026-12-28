@@ -1,5 +1,6 @@
 PORTNAME=	db18
 PORTVERSION=	18.1.40
+PORTREVISION=	1
 CATEGORIES=	databases java
 MASTER_SITES=	https://github.com/yasuhirokimura/${PORTNAME}/releases/download/${PORTVERSION}/
 PKGNAMEPREFIX?=
@@ -8,7 +9,7 @@ PKGNAMEPREFIX?=
 DISTNAME=	db-${PORTVERSION}
 DIST_SUBDIR=	bdb
 
-MAINTAINER=	yasu@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Oracle Berkeley DB, Release ${BDBVER}
 WWW=		https://www.oracle.com/database/berkeley-db/
 

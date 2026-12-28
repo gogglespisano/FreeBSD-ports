@@ -1,4 +1,4 @@
---- content/browser/renderer_host/render_view_host_impl.cc.orig	2025-09-10 13:22:16 UTC
+--- content/browser/renderer_host/render_view_host_impl.cc.orig	2026-01-16 13:40:34 UTC
 +++ content/browser/renderer_host/render_view_host_impl.cc
 @@ -275,7 +275,7 @@ void RenderViewHostImpl::GetPlatformSpecificPrefs(
        display::win::GetScreenWin()->GetSystemMetricsInDIP(SM_CYVSCROLL);

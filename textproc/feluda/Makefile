@@ -1,10 +1,10 @@
 PORTNAME=	feluda
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.9.8 # Cargo.lock patched: `make patch cargo-crates`
+DISTVERSION=	1.11.1 # Cargo.lock patched: `make patch cargo-crates`
 PORTREVISION=	1
-CATEGORIES=	textproc
+CATEGORIES=	textproc devel
 
-MAINTAINER=	nxjoseph@protonmail.com
+MAINTAINER=	nxjoseph@FreeBSD.org
 COMMENT=	Detect license usage restrictions in your project
 WWW=		https://github.com/anistark/feluda
 
@@ -13,6 +13,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libgit2.so:devel/libgit2 \
 		libssh2.so:security/libssh2
+RUN_DEPENDS=	noto-emoji>0:x11-fonts/noto-emoji
 
 USES=		cargo localbase ssl
 USE_GITHUB=	yes

@@ -1,6 +1,6 @@
-TIMESTAMP = 1758868718
-SHA256 (gitlab-foss-v18.3.3.tar.bz2) = a9cbf5f39ae5d19cd97a72de82b5cabdddbf25c5ad028deb511ce9dc0192aa17
-SIZE (gitlab-foss-v18.3.3.tar.bz2) = 122265280
-TIMESTAMP = 1758868757
-SHA256 (gitlab-v18.3.3-ee.tar.bz2) = aab3895fb286d0caded53dfad5a1310287091715be4e90f2bba0ed99dfb55905
-SIZE (gitlab-v18.3.3-ee.tar.bz2) = 138170287
+TIMESTAMP = 1774160367
+SHA256 (gitlab-foss-v18.10.0.tar.bz2) = 7f3e5169833a2a7bf0acdee38011be6cb47c2c5fa43e15e1bd84a8a33b92f4e0
+SIZE (gitlab-foss-v18.10.0.tar.bz2) = 134822029
+TIMESTAMP = 1774160368
+SHA256 (gitlab-v18.10.0-ee.tar.bz2) = a95edbf2c3583bc3be4198dbef0b8c21622fce74a6d6fbbdcf285acafe00c095
+SIZE (gitlab-v18.10.0-ee.tar.bz2) = 153229618

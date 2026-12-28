@@ -3,7 +3,7 @@
  * pfblockerng_category_edit.php
  *
  * part of pfSense (https://www.pfsense.org)
- * Copyright (c) 2016-2025 Rubicon Communications, LLC (Netgate)
+ * Copyright (c) 2016-2026 Rubicon Communications, LLC (Netgate)
  * Copyright (c) 2015-2024 BBcan177@gmail.com
  * All rights reserved.
  *
@@ -658,7 +658,7 @@ if ($_POST && isset($_POST['save'])) {
 							if (strpos($value[0], '.') !== FALSE) {
 
 								// Validate IDN
-								if (!ctype_print($value[0])) {
+								if (!ctype_print($value[0]) && (is_string($value[0]) && (strlen($value[0]) > 0))) {
 									$value[0] = mb_convert_encoding($value[0], 'UTF-8',
 										mb_detect_encoding($value[0], 'UTF-8, ASCII, ISO-8859-1'));
 									$value[0] = idn_to_ascii($value[0]);
@@ -698,7 +698,7 @@ if ($_POST && isset($_POST['save'])) {
 						break;
 					case 'dnsbl':
 						// Validate IDN
-						if (!ctype_print($value[0])) {
+						if (!ctype_print($value[0]) && (is_string($value[0]) && (strlen($value[0]) > 0))) {
 							$value[0] = mb_convert_encoding($value[0], 'UTF-8',
 								mb_detect_encoding($value[0], 'UTF-8, ASCII, ISO-8859-1'));
 							$value[0] = idn_to_ascii($value[0]);

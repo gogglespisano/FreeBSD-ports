@@ -3,7 +3,7 @@
  * patches/manifest.inc
  *
  * part of pfSense (https://www.pfsense.org)
- * Copyright (c) 2022-2025 Rubicon Communications, LLC (Netgate)
+ * Copyright (c) 2022-2026 Rubicon Communications, LLC (Netgate)
  * All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -25,6 +25,120 @@ global $recommended_patches;
  * save space.
  */
 $recommended_patches = [
+[
+  'uniqid' => '37884c3039756e3868b7f995a3329793b771a6b0',
+  'versions' => ['25.11.1'],
+  'descr' => 'Fix population of Certificate Manager CA trust store entries',
+  'links' => [
+      [ 'text' => 'Redmine #16688',
+         'url' => 'https://redmine.pfsense.org/issues/16688', ],
+  ],
+  'basedir' => '/',
+  'pathstrip' => 2,
+  'ignorewhitespace' => true,
+],
+[
+  'uniqid' => '96de6fba1edef19dd78b17451a7882f6561371ee',
+  'versions' => ['25.11.1', '2.8.1'],
+  'descr' => 'Fix Dynamic DNS preference for certificate trust in custom entries without a username',
+  'links' => [
+      [ 'text' => 'Redmine #16690',
+         'url' => 'https://redmine.pfsense.org/issues/16690', ],
+  ],
+  'basedir' => '/',
+  'pathstrip' => 2,
+  'ignorewhitespace' => true,
+],
+[
+  'uniqid' => '16682',
+  'versions' => ['25.11.1'],
+  'descr' => 'Fix missing system logs from daemon facility',
+  'links' => [
+      [ 'text' => 'Redmine #16682',
+         'url' => 'https://redmine.pfsense.org/issues/16682', ],
+  ],
+  'basedir' => '/',
+  'pathstrip' => 2,
+  'ignorewhitespace' => true,
+],
+[
+  'uniqid' => '16610',
+  'versions' => ['25.11.1', '25.07.1', '2.8.1'],
+  'descr' => 'Fix input validation when saving empty VIP addresses',
+  'links' => [
+      [ 'text' => 'Redmine #16610',
+         'url' => 'https://redmine.pfsense.org/issues/16610', ],
+  ],
+  'basedir' => '/',
+  'pathstrip' => 2,
+  'ignorewhitespace' => true,
+],
+[
+  'uniqid' => '16593',
+  'versions' => ['25.11', '25.07.1', '2.8.1'],
+  'descr' => 'Fix rtsold RCE via DNSSL router advertisement messages',
+  'links' => [
+      [ 'text' => 'Redmine #16593',
+         'url' => 'https://redmine.pfsense.org/issues/16593', ],
+      [ 'text' => 'FreeBSD-SA-25:12.rtsold',
+         'url' => 'https://www.freebsd.org/security/advisories/FreeBSD-SA-25:12.rtsold.asc', ],
+  ],
+  'basedir' => '/',
+  'pathstrip' => 2,
+  'ignorewhitespace' => true,
+],
+[
+  'uniqid' => '16312_16314',
+  'versions' => ['25.07.1', '2.8.1'],
+  'descr' => 'Workaround for sshguard GUI authentication failure log message handling of usernames containing problematic characters',
+  'links' => [
+      [ 'text' => 'Redmine #16312',
+         'url' => 'https://redmine.pfsense.org/issues/16312', ],
+      [ 'text' => 'Redmine #16314',
+         'url' => 'https://redmine.pfsense.org/issues/16314', ],
+      [ 'text' => 'pfSense-SA-25_09.sshguard',
+         'url' => 'https://docs.netgate.com/downloads/pfSense-SA-25_09.sshguard.asc', ],
+  ],
+  'basedir' => '/',
+  'pathstrip' => 2,
+  'ignorewhitespace' => true,
+],
+[
+  'uniqid' => '251e202ecd97c8c994cd9dbebe2c1dc198500b8e',
+  'versions' => ['25.11', '25.07.1', '2.8.1'],
+  'descr' => 'Fix Captive portal "Allowed IPs" not working when using a language other than English',
+  'links' => [
+      [ 'text' => 'Redmine #16549',
+         'url' => 'https://redmine.pfsense.org/issues/16549', ],
+  ],
+  'basedir' => '/',
+  'pathstrip' => 2,
+  'ignorewhitespace' => true,
+],
+[
+  'uniqid' => '6c00e3c78c4119b729aa5ecfe01e2a26d38505a3',
+  'versions' => ['25.11', '25.07.1', '2.8.1'],
+  'descr' => 'Fix firewall not matching PF rules with rule number 0',
+  'links' => [
+      [ 'text' => 'Redmine #16575',
+         'url' => 'https://redmine.pfsense.org/issues/16575', ],
+  ],
+  'basedir' => '/',
+  'pathstrip' => 2,
+  'ignorewhitespace' => true,
+],
+[
+  'uniqid' => '921fa4bece49bbf8a8daac68c73fcb7c5e5e5770',
+  'versions' => ['25.11', '25.07.1', '2.8.1'],
+  'descr' => 'Fix firewall log not correctly parsing "short" packet errors',
+  'links' => [
+      [ 'text' => 'Redmine #16579',
+         'url' => 'https://redmine.pfsense.org/issues/16579', ],
+  ],
+  'basedir' => '/',
+  'pathstrip' => 2,
+  'ignorewhitespace' => true,
+],
 [
   'uniqid' => '891b161d2bd54390ed972ac82971d8b46971d4ae',
   'versions' => ['25.07.1'],

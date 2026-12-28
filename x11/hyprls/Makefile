@@ -1,6 +1,7 @@
 PORTNAME=	hyprls
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.9.1
+DISTVERSION=	0.13.0
+PORTREVISION=	1
 CATEGORIES=	x11 wayland
 
 MAINTAINER=	tagattie@FreeBSD.org
@@ -10,10 +11,10 @@ WWW=		https://gwen.works/hyprls
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.25,modules
+USES=		go:1.26+,modules
 
 USE_GITHUB=	nodefault
-GH_TUPLE=	hyprwm:hyprland-wiki:6c123a2f295b6b1846511587df0b68616dff1a47:hyprland_wiki/hyprland-wiki
+GH_TUPLE=	hyprwm:hyprland-wiki:139c6a01b75ae0d5cf2b7c82944182b188c91271:hyprland_wiki/hyprland-wiki
 
 GO_MODULE=	github.com/hyprland-community/hyprls
 GO_TARGET=	./cmd/hyprls

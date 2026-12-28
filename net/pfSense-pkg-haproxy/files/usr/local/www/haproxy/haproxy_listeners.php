@@ -4,7 +4,7 @@
  *
  * part of pfSense (https://www.pfsense.org)
  * Copyright (c) 2008 Remco Hoef <remcoverhoef@pfsense.com>
- * Copyright (c) 2009-2025 Rubicon Communications, LLC (Netgate)
+ * Copyright (c) 2009-2026 Rubicon Communications, LLC (Netgate)
  * Copyright (c) 2013-2016 PiBa-NL
  * All rights reserved.
  *
@@ -146,7 +146,7 @@ if ($_POST) {
 		}
 	}
 } else {
-	$result = haproxy_check_config($retval);
+	$result = haproxy_check_config();
 	if ($result) {
 		$savemsg = gettext($result);
 	}
@@ -267,7 +267,6 @@ function js_callback(req) {
 		$frontend2['ipport'] = $ipport;
 		$frontend2['type'] = $mainfrontend['type'];
 		$a_frontend_grouped[$mainname][] = $frontend2;
-		config_set_path("installedpackages/haproxy/ha_backends/item/{$fidx}", $frontend2);
 	}
 ?>
 

@@ -1,6 +1,7 @@
 PORTNAME=	anubis
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.22.0
+DISTVERSION=	1.25.0
+PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/techarohq/${PORTNAME}/releases/download/${DISTVERSIONPREFIX}${DISTVERSION}/
 PKGNAMEPREFIX=	go-
@@ -13,12 +14,11 @@ WWW=		https://anubis.techaro.lol/
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.24,no_targets
+USES=		go:no_targets
 USE_RC_SUBR=	${PORTNAME}
 
-ALL_TARGET=	prebaked-build
-
 MAKE_FLAGS=	VERSION=${DISTVERSION} GOFLAGS="-buildvcs=false"
+ALL_TARGET=	prebaked-build
 
 post-patch:
 	@${FIND} ${WRKSRC}/data \( -name "*.yaml" -or -name "*.json" \) \
@@ -30,6 +30,6 @@ do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/var/robots2policy \
 		${STAGEDIR}${PREFIX}/sbin/robots2policy
 	${MKDIR} ${STAGEDIR}${DATADIR}
-	cd ${WRKSRC}/data && ${COPYTREE_SHARE} . ${STAGEDIR}${DATADIR} '-not -name *.go'
+	cd ${WRKSRC}/data && ${COPYTREE_SHARE} . ${STAGEDIR}${DATADIR} '-not -name \*.go'
 
 .include <bsd.port.mk>

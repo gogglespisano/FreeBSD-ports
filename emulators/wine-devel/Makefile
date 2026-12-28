@@ -1,9 +1,9 @@
 PORTNAME=	wine
-DISTVERSION=	10.15
+DISTVERSION=	11.5
 PORTEPOCH=	1
 CATEGORIES=	emulators
-MASTER_SITES=	https://dl.winehq.org/wine/source/10.x/
-PKGNAMESUFFIX=	-devel
+MASTER_SITES=	https://dl.winehq.org/wine/source/11.x/
+PKGNAMESUFFIX=	-devel${FLAVOR:N${FLAVORS:[1]}:C/.+/-${FLAVOR}/}
 
 MAINTAINER=	monwarez@mailoo.org
 COMMENT=	Microsoft Windows compatibility environment
@@ -16,16 +16,17 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 ONLY_FOR_ARCHS=	amd64 i386
 
 BUILD_DEPENDS=	${LOCALBASE}/bin/flex:textproc/flex
+LIB_DEPENDS=	libhwloc.so:devel/hwloc2
+
+FLAVORS=	default allaudio
+FLAVOR?=	default
 
 # Only devel/llvm17 and later come with necessary include files - PR274542
-USES=		bison cpe desktop-file-utils gmake llvm:min=17,build,noexport \
+USES=		autoreconf bison cpe desktop-file-utils gmake llvm:min=17,build,noexport \
 		localbase pkgconfig sdl shebangfix tar:xz
 CPE_VENDOR=	winehq
 USE_GCC=	yes
-WINELIBDIR=	${PREFIX}/lib
-.if !defined(USE_LDCONFIG32)
-USE_LDCONFIG=	${WINELIBDIR} ${WINELIBDIR}/wine
-.endif
+USE_LDCONFIG=	${PREFIX}/lib ${PREFIX}/lib/wine
 USE_SDL=	sdl2
 
 SHEBANG_FILES=	tools/make_requests tools/winemaker/winemaker \
@@ -38,10 +39,10 @@ CONFIGURE_ARGS=	--verbose \
 		--without-capi \
 		--without-coreaudio \
 		--without-dbus \
-		--without-ffmpeg \
 		--without-gettext --without-gettextpo \
 		--without-gphoto \
 		--without-gssapi \
+		--with-hwloc \
 		--without-inotify \
 		--without-krb5 \
 		--with-mingw CROSSCC="clang" \
@@ -50,29 +51,33 @@ CONFIGURE_ARGS=	--verbose \
 		--without-pcap \
 		--without-pcsclite \
 		--with-pthread \
-		--without-pulse \
 		--without-sane \
 		--with-sdl \
 		--without-udev \
 		--without-unwind \
-		--without-usb
+		--with-usb
 CONFIGURE_ENV=	CPPBIN="${CPP}" FLEX="${LOCALBASE}/bin/flex"
 
 PIE_UNSAFE=	yes
 
 CONFLICTS_INSTALL=	wine
 
-BINARY_ALIAS+=	clang=${LOCALBASE}/bin/clang${LLVM_VERSION} \
+BINARY_ALIAS=	clang=${LOCALBASE}/bin/clang${LLVM_VERSION} \
 		lld-link=${LOCALBASE}/bin/lld-link${LLVM_VERSION}
 
 SUB_FILES=	pkg-message
 
 PORTDATA=	wine.inf
 
-OPTIONS_DEFINE=		CUPS DOCS DOSBOX GECKO GNUTLS MONO V4L WAYLAND X11
-OPTIONS_DEFAULT=	ALSA GNUTLS WAYLAND X11
-OPTIONS_RADIO=		AUDIO
-OPTIONS_RADIO_AUDIO=	ALSA OSS
+# GECKO and MONO are intentionally kept at the end since they are just
+# used to depends at runtime on wine-gecko-devel and wine-mono-devel
+OPTIONS_DEFINE=		CUPS DOCS DOSBOX FFMPEG GNUTLS V4L WAYLAND X11 GECKO MONO
+OPTIONS_DEFAULT=	ALSA FFMPEG GNUTLS OSS WAYLAND X11
+.if ${FLAVOR} == allaudio
+OPTIONS_DEFAULT+=	PULSEAUDIO
+.endif
+OPTIONS_GROUP=		AUDIO
+OPTIONS_GROUP_AUDIO=	ALSA OSS PULSEAUDIO
 OPTIONS_SUB=		yes
 
 DOSBOX_DESC=	Use DOSBox to run MS-DOS programs
@@ -91,6 +96,9 @@ CUPS_CONFIGURE_WITH=	cups
 
 DOSBOX_RUN_DEPENDS=	dosbox:emulators/dosbox
 
+FFMPEG_LIB_DEPENDS=	libavutil.so:multimedia/ffmpeg
+FFMPEG_CONFIGURE_WITH=	ffmpeg
+
 GECKO_RUN_DEPENDS=	wine-gecko-devel>0:emulators/wine-gecko-devel
 
 GNUTLS_LIB_DEPENDS=	libgnutls.so:security/gnutls
@@ -101,6 +109,11 @@ MONO_RUN_DEPENDS=	wine-mono-devel>0:emulators/wine-mono-devel
 OSS_USES=		gnome gstreamer
 OSS_USE=		GNOME=glib20
 OSS_CONFIGURE_WITH=	oss
+
+PULSEAUDIO_LIB_DEPENDS=		libpulse.so:audio/pulseaudio
+PULSEAUDIO_USES=		gnome gstreamer
+PULSEAUDIO_USE=			GNOME=glib20
+PULSEAUDIO_CONFIGURE_WITH=	pulse
 
 V4L_BUILD_DEPENDS=	${LOCALBASE}/include/linux/videodev2.h:multimedia/v4l_compat
 V4L_LIB_DEPENDS=	libv4l2.so:multimedia/libv4l
@@ -120,7 +133,7 @@ X11_CONFIGURE_WITH=	fontconfig freetype opengl x xinerama xinput2 xrandr xrender
 
 .include <bsd.port.pre.mk>
 
-.if ${PORT_OPTIONS:MALSA} || ${PORT_OPTIONS:MOSS}
+.if ${PORT_OPTIONS:MALSA} || ${PORT_OPTIONS:MOSS} || ${PORT_OPTIONS:MPULSEAUDIO}
 CONFIGURE_ARGS+=	--with-gstreamer
 PLIST_SUB+=		GSTREAMER=""
 .else
@@ -147,7 +160,7 @@ post-patch:
 	${REINPLACE_CMD} '/Exec/s|wine|wine64|g' ${WRKSRC}/loader/wine.desktop
 
 .else
-EXTRA_PATCHES+=		${PATCHDIR}/extra-patch-tools-winebuild-res32
+EXTRA_PATCHES=		${PATCHDIR}/extra-patch-tools-winebuild-res32
 PLIST_SUB+=		WINE32="" WINE64="@comment " WINEARCH="i386"
 .endif
 

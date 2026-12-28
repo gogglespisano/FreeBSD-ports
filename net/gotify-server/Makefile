@@ -1,7 +1,7 @@
 PORTNAME=	gotify-server
-PORTVERSION=	2.6.3
+PORTVERSION=	2.9.1
 DISTVERSIONPREFIX=	v
-PORTREVISION=	4
+PORTREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	https://github.com/mfechner/freebsd-net-gotify-server/raw/refs/heads/main/:yarn_cache
 DISTNAME=	server
@@ -17,7 +17,7 @@ BROKEN_i386=	Build does not succeed (timeout in poudriere)
 
 BUILD_DEPENDS=	yarn${NODEJS_SUFFIX}>=1.10.0:www/yarn${NODEJS_SUFFIX} \
 		
-USES=		go:modules,1.24 nodejs:build
+USES=		go:modules nodejs:build
 USE_RC_SUBR=	gotify_server
 GO_MODULE=	github.com/gotify/server/v2
 
@@ -32,10 +32,6 @@ GO_BUILDFLAGS=	-buildmode=pie -modcacherw \
 
 .include <bsd.port.pre.mk>
 
-.if ${OPSYS} == FreeBSD && ${OSVERSION} >= 1400000
-MAKE_ENV+=	 NODE_OPTIONS=--openssl-legacy-provider
-.endif
-
 USERS=		gotify
 GROUPS=		gotify
 
@@ -46,7 +42,7 @@ post-patch:
 	@${ECHO_CMD} 'yarn-offline-mirror "${WRKDIR}/yarn-offline-cache"' >> ${WRKSRC}/ui/.yarnrc
 	
 pre-build:
-	@cd ${WRKSRC}/ui && ${SETENV} ${MAKE_ENV} HOME=${WRKDIR} PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true yarn install --offline
+	@cd ${WRKSRC}/ui && ${SETENV} ${MAKE_ENV} HOME=${WRKDIR} PUPPETEER_SKIP_DOWNLOAD=true yarn install --offline
 	@cd ${WRKSRC}/ui && ${SETENV} ${MAKE_ENV} yarn build
 	#${RM} -r ${STAGEDIR}${PREFIX}/share/.cache
 
@@ -82,5 +78,6 @@ make-yarn-cache: patch
 	cd ${WRKSRC}/ui && ${SETENV} ${MAKE_ENV} PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true yarn --frozen-lockfile --ignore-scripts
 	cd ${WRKDIR} && ${TAR} -czf ${PORTNAME}-yarn-offline-cache-${DISTVERSION}${EXTRACT_SUFX} yarn-offline-cache
 	@${ECHO_CMD} upload ${PORTNAME}-yarn-offline-cache-${DISTVERSION}${EXTRACT_SUFX}
+	#@${ECHO_CMD} scp work/gotify-server-yarn-offline-cache-*.tar.gz mfechner@freefall.freebsd.org:public_distfiles/
 
 .include <bsd.port.post.mk>

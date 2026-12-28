@@ -1,7 +1,7 @@
 PORTNAME=	thanos
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.39.2
-PORTREVISION=	2
+DISTVERSION=	0.41.0
+PORTREVISION=	1
 CATEGORIES=	net-mgmt
 
 MAINTAINER=	alven@FreeBSD.org
@@ -21,11 +21,12 @@ GO_BUILDFLAGS=	-ldflags "\
 		-X github.com/prometheus/common/version.Branch="master" \
 		-X github.com/prometheus/common/version.BuildDate=${BUILD_DATE} \
 		-X github.com/prometheus/common/version.BuildUser=${USER} \
-		-X github.com/prometheus/common/version.Revision="36681af" \
+		-X github.com/prometheus/common/version.Revision=${REVISION} \
 		-X github.com/prometheus/common/version.Version=${DISTVERSION}"
 
 PLIST_FILES=	bin/${PORTNAME}
 
 BUILD_DATE=	$$(date +%d-%B-%Y)
+REVISION=	cb1396b9
 
 .include <bsd.port.mk>

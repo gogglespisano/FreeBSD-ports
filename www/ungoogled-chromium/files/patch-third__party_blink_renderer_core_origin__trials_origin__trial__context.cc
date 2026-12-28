@@ -1,11 +1,11 @@
---- third_party/blink/renderer/core/origin_trials/origin_trial_context.cc.orig	2025-09-10 13:22:16 UTC
+--- third_party/blink/renderer/core/origin_trials/origin_trial_context.cc.orig	2026-02-15 10:01:45 UTC
 +++ third_party/blink/renderer/core/origin_trials/origin_trial_context.cc
-@@ -568,7 +568,7 @@ bool OriginTrialContext::CanEnableTrialFromName(const 
-   }
+@@ -563,7 +563,7 @@ bool OriginTrialContext::CanEnableTrialFromName(const 
  
-   if (trial_name == "TranslationAPI") {
--#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-     return base::FeatureList::IsEnabled(features::kTranslationAPI);
+   if (trial_name == "WebAppInstallation") {
+ #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
+-    BUILDFLAG(IS_CHROMEOS)
++    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
+     return base::FeatureList::IsEnabled(blink::features::kWebAppInstallation);
  #else
      return false;

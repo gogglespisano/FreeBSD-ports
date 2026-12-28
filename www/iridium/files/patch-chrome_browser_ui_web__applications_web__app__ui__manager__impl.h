@@ -1,6 +1,6 @@
---- chrome/browser/ui/web_applications/web_app_ui_manager_impl.h.orig	2025-09-11 13:19:19 UTC
+--- chrome/browser/ui/web_applications/web_app_ui_manager_impl.h.orig	2026-03-24 16:59:08 UTC
 +++ chrome/browser/ui/web_applications/web_app_ui_manager_impl.h
-@@ -243,7 +243,7 @@ class WebAppUiManagerImpl : public BrowserListObserver
+@@ -249,7 +249,7 @@ class WebAppUiManagerImpl : public BrowserListObserver
        UninstallCompleteCallback uninstall_complete_callback,
        webapps::UninstallResultCode uninstall_code);
  

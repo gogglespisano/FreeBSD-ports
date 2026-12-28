@@ -1,6 +1,6 @@
 PORTNAME=	gollama
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.27.15
+DISTVERSION=	1.37.5
 PORTREVISION=	4
 CATEGORIES=	misc # machine learning
 
@@ -11,7 +11,7 @@ WWW=		https://github.com/sammcj/gollama
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.22,modules
+USES=		go:1.25+,modules
 
 GO_MODULE=	github.com/sammcj/gollama
 

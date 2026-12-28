@@ -1,5 +1,5 @@
-TIMESTAMP = 1757862801
-SHA256 (go/sysutils_stackit/stackit-v0.42.0/v0.42.0.mod) = 31496624947deb70f8440b8f7a0bc280cd103f88fb1044bdc51e1146d8dff692
-SIZE (go/sysutils_stackit/stackit-v0.42.0/v0.42.0.mod) = 12903
-SHA256 (go/sysutils_stackit/stackit-v0.42.0/v0.42.0.zip) = 6d18a68ca9d49687b8bf47759a338dfb28746f7b87a34eda386f2bfc9adde93a
-SIZE (go/sysutils_stackit/stackit-v0.42.0/v0.42.0.zip) = 2189171
+TIMESTAMP = 1773916857
+SHA256 (go/sysutils_stackit/stackit-v0.56.0/v0.56.0.mod) = 82b8a49995f6e9bda46ff56379956bd649ca4fc0a96bc30662684660837525b6
+SIZE (go/sysutils_stackit/stackit-v0.56.0/v0.56.0.mod) = 14435
+SHA256 (go/sysutils_stackit/stackit-v0.56.0/v0.56.0.zip) = 619d55ee556d5cb9e81e3b50bde8df13a73e5f6cb3a355c6f8e9744027874d4a
+SIZE (go/sysutils_stackit/stackit-v0.56.0/v0.56.0.zip) = 2611712

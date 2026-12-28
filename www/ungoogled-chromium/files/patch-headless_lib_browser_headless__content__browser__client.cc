@@ -1,4 +1,4 @@
---- headless/lib/browser/headless_content_browser_client.cc.orig	2025-09-10 13:22:16 UTC
+--- headless/lib/browser/headless_content_browser_client.cc.orig	2026-03-15 18:32:51 UTC
 +++ headless/lib/browser/headless_content_browser_client.cc
 @@ -59,7 +59,7 @@
  #include "content/public/common/content_descriptors.h"

@@ -3,7 +3,7 @@
  * wg.inc
  *
  * part of pfSense (https://www.pfsense.org)
- * Copyright (c) 2021-2025 Rubicon Communications, LLC (Netgate)
+ * Copyright (c) 2021-2026 Rubicon Communications, LLC (Netgate)
  * Copyright (c) 2021 R. Christian McDonald (https://github.com/rcmcdonald91)
  * Copyright (c) 2020 Ascrod
  * All rights reserved.
@@ -315,9 +315,13 @@ function wg_destroy_rogue_peers($tunnel_name, &$cmds = null) {
 function wg_resolve_endpoints() {
 	// Get the latest info
 	wg_globals();
+	$dns_available = get_dnsavailable();
 
 	// Do we have any peers?
 	foreach (config_get_path('installedpackages/wireguard/peers/item', []) as $peer) {
+		if (!$dns_available && !is_ipaddr($peer['endpoint'])) {
+			continue;
+		}
 		// Strip port if empty
 		$peer['port'] = !empty($peer['port']) ? ":{$peer['port']}" : null;
 

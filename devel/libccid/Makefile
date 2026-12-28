@@ -1,5 +1,5 @@
 PORTNAME=	ccid
-PORTVERSION=	1.6.2
+PORTVERSION=	1.7.1
 CATEGORIES=	devel
 MASTER_SITES=	https://ccid.apdu.fr/files/
 PKGNAMEPREFIX=	lib
@@ -18,14 +18,15 @@ USES=		meson perl5 pkgconfig tar:xz
 USE_PERL5=	build
 LDFLAGS+=      -lpthread
 
-MESON_ARGS=	-Dclass=false \
-		-Dcomposite-as-multislot=false \
-		-Dembedded=false \
-		-Denable-extras=true \
-		-Dos_log=false \
-		-Dpcsclite=true \
-		-Dserial=false \
-		-Dzlp=false
+MESON_FALSE=	class \
+		composite-as-multislot \
+		embedded \
+		os_log \
+		serial \
+		udev-rules \
+		zlp
+MESON_TRUE=	enable-extras \
+		pcsclite
 
 post-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/_build/Kobil_mIDentity_switch ${STAGEDIR}${PREFIX}/bin

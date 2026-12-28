@@ -1,7 +1,7 @@
-TIMESTAMP = 1758471921
-SHA256 (go/www_pocket-id/pocket-id-pocket-id-v1.11.2_GH0/pocket-id-v1.11.2.frontend.tar.gz) = d228c0377183ebf19327e3a0822b21bc57a9e1079bc2be275193181146255fa9
-SIZE (go/www_pocket-id/pocket-id-pocket-id-v1.11.2_GH0/pocket-id-v1.11.2.frontend.tar.gz) = 1507861
-SHA256 (go/www_pocket-id/pocket-id-pocket-id-v1.11.2_GH0/go.mod) = 5cd3084315a91a9549faad36ad5e701ce2a988e8b4ddd46d0d1fa6377259ae8d
-SIZE (go/www_pocket-id/pocket-id-pocket-id-v1.11.2_GH0/go.mod) = 7102
-SHA256 (go/www_pocket-id/pocket-id-pocket-id-v1.11.2_GH0/pocket-id-pocket-id-v1.11.2_GH0.tar.gz) = 932dcbda45244c890410f439d94f6f8cbdb8b7dd1297fa5f11350b9d5dacb0b6
-SIZE (go/www_pocket-id/pocket-id-pocket-id-v1.11.2_GH0/pocket-id-pocket-id-v1.11.2_GH0.tar.gz) = 2166160
+TIMESTAMP = 1773117151
+SHA256 (go/www_pocket-id/pocket-id-pocket-id-v2.4.0_GH0/pocket-id-v2.4.0.frontend.tar.gz) = f95642dd080de3f5004cf1a70b67aa53f54f60535bd42d9afe0e06dd411aefe3
+SIZE (go/www_pocket-id/pocket-id-pocket-id-v2.4.0_GH0/pocket-id-v2.4.0.frontend.tar.gz) = 3797007
+SHA256 (go/www_pocket-id/pocket-id-pocket-id-v2.4.0_GH0/go.mod) = 2656cb592ea3f38d75244330943c184680529090b323fbddd14c2371ecdefcd2
+SIZE (go/www_pocket-id/pocket-id-pocket-id-v2.4.0_GH0/go.mod) = 8681
+SHA256 (go/www_pocket-id/pocket-id-pocket-id-v2.4.0_GH0/pocket-id-pocket-id-v2.4.0_GH0.tar.gz) = 02fc749e38d84bfa31ba0c55ccb9e68da9e85d42d446594ffffc401b39cd084f
+SIZE (go/www_pocket-id/pocket-id-pocket-id-v2.4.0_GH0/pocket-id-pocket-id-v2.4.0_GH0.tar.gz) = 2221555

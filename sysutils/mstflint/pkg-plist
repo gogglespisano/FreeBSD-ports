@@ -52,6 +52,7 @@ bin/mstvpd
 %%DATADIR%%/ConnectX8.csv
 %%DATADIR%%/ConnectX8_Pure_PCIe_Switch.csv
 %%DATADIR%%/ConnectX9.csv
+%%DATADIR%%/ConnectX9_Pure_PCIe_Switch.csv
 %%DATADIR%%/GB100.csv
 %%DATADIR%%/GB100_PXUC.csv
 %%DATADIR%%/GR100.csv
@@ -61,7 +62,6 @@ bin/mstvpd
 %%DATADIR%%/Quantum2.csv
 %%DATADIR%%/Quantum3.csv
 %%DATADIR%%/Quantum4.csv
-%%DATADIR%%/Quantum5.csv
 %%DATADIR%%/Sagitta.csv
 %%DATADIR%%/Spectrum.csv
 %%DATADIR%%/Spectrum2.csv
@@ -103,6 +103,7 @@ lib/mstflint/python_tools/mstfwreset/mlxfwresetlib/cmd_reg_mfrl.py
 lib/mstflint/python_tools/mstfwreset/mlxfwresetlib/cmd_reg_mpcir.py
 lib/mstflint/python_tools/mstfwreset/mlxfwresetlib/cmd_reg_mroq.py
 lib/mstflint/python_tools/mstfwreset/mlxfwresetlib/cmd_reg_mrsi.py
+lib/mstflint/python_tools/mstfwreset/mlxfwresetlib/drivers_safety_check.py
 lib/mstflint/python_tools/mstfwreset/mlxfwresetlib/gpu_drivers_safety_check.py
 lib/mstflint/python_tools/mstfwreset/mlxfwresetlib/hot_reset.py
 lib/mstflint/python_tools/mstfwreset/mlxfwresetlib/logger.py

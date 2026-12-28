@@ -1,6 +1,6 @@
---- base/allocator/partition_allocator/src/partition_alloc/page_allocator.h.orig	2025-09-06 10:01:20 UTC
+--- base/allocator/partition_allocator/src/partition_alloc/page_allocator.h.orig	2026-02-11 09:05:39 UTC
 +++ base/allocator/partition_allocator/src/partition_alloc/page_allocator.h
-@@ -278,7 +278,7 @@ bool DecommitAndZeroSystemPages(void* address,
+@@ -279,7 +279,7 @@ bool DecommitAndZeroSystemPages(void* address,
  // recommitted. Do not assume that this will not change over time.
  constexpr PA_COMPONENT_EXPORT(
      PARTITION_ALLOC) bool DecommittedMemoryIsAlwaysZeroed() {

@@ -1,5 +1,5 @@
 PORTNAME=	i2pd
-DISTVERSION=	2.58.0
+DISTVERSION=	2.59.0
 CATEGORIES=	security net-p2p
 
 MAINTAINER=	driesm@FreeBSD.org

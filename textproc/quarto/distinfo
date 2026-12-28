@@ -1,5 +1,5 @@
-TIMESTAMP = 1746509031
-SHA256 (quarto-1.7.30-linux-amd64.tar.gz) = 25c0de6467b1bd5c422dfd55720b39f48b252d8002b346e021a18c229862c3f9
-SIZE (quarto-1.7.30-linux-amd64.tar.gz) = 132101946
-SHA256 (quarto-dev-quarto-cli-v1.7.30_GH0.tar.gz) = 2938b315502352c7fcd63640cd0681af0c0d18c150fc7a0819b62ac3496828b5
-SIZE (quarto-dev-quarto-cli-v1.7.30_GH0.tar.gz) = 110033341
+TIMESTAMP = 1774112621
+SHA256 (quarto-1.10.0-linux-amd64.tar.gz) = 6049babf9b052f5722d6f0e715a5caa814487de114c7b235effd9525f4d5d6b6
+SIZE (quarto-1.10.0-linux-amd64.tar.gz) = 136436322
+SHA256 (quarto-dev-quarto-cli-v1.10.0_GH0.tar.gz) = 8fea4bc6c9c3ec4930576a6e8f2b50f7dcbd06ccb3e8b9e375228d18083d2dbb
+SIZE (quarto-dev-quarto-cli-v1.10.0_GH0.tar.gz) = 112846742

@@ -1,6 +1,6 @@
 PORTNAME=	gleam
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.11.0
+DISTVERSION=	1.14.0
 PORTREVISION=	2
 CATEGORIES=	lang
 
@@ -19,7 +19,8 @@ USES=		cargo ssl
 USE_GITHUB=	yes
 GH_ACCOUNT=	gleam-lang
 
-RUSTFLAGS+=	--cap-lints=warn
+CARGO_UPDATE_ARGS=	--frozen
+RUSTFLAGS+=		--cap-lints=warn
 
 PORTSCOUT=	limit:[0-9.]+
 

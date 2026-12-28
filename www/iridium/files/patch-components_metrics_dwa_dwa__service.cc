@@ -1,6 +1,6 @@
---- components/metrics/dwa/dwa_service.cc.orig	2025-09-11 13:19:19 UTC
+--- components/metrics/dwa/dwa_service.cc.orig	2026-01-16 14:21:21 UTC
 +++ components/metrics/dwa/dwa_service.cc
-@@ -187,7 +187,7 @@ void DwaService::RecordCoarseSystemInformation(
+@@ -267,7 +267,7 @@ void DwaService::RecordCoarseSystemInformation(
    coarse_system_info->set_platform(::dwa::CoarseSystemInfo::PLATFORM_WINDOWS);
  #elif BUILDFLAG(IS_MAC)
    coarse_system_info->set_platform(::dwa::CoarseSystemInfo::PLATFORM_MACOS);

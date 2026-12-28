@@ -3,7 +3,7 @@
  * haproxy_listeners_edit.php
  *
  * part of pfSense (https://www.pfsense.org)
- * Copyright (c) 2009-2025 Rubicon Communications, LLC (Netgate)
+ * Copyright (c) 2009-2026 Rubicon Communications, LLC (Netgate)
  * Copyright (c) 2013-2015 PiBa-NL
  * Copyright (c) 2008 Remco Hoef <remcoverhoef@pfsense.com>
  * Copyright (c) 2013 Marcello Coutinho <marcellocoutinho@gmail.com>
@@ -319,13 +319,6 @@ if (isset($_GET['dup'])) {
 $changedesc = "Services: HAProxy: Frontend";
 $changecount = 0;
 
-/* Deal with the renae is_portoralias -> is_port_or_alias() */
-if (!function_exists('is_port_or_alias')) {
-	function is_port_or_alias($port) {
-		return is_portoralias($port);
-	}
-}
-
 if ($_POST) {
 	$changecount++;
 
@@ -454,13 +447,42 @@ if ($_POST) {
 		}
 
 		update_if_changed("advanced", $backend['advanced'], base64_encode($_POST['advanced']));
-		array_set_path($backend,'ha_acls/item', $a_acl);
-		array_set_path($backend,'ha_certificates/item', $a_certificates);
-		array_set_path($backend,'clientcert_ca/item', $a_clientcert_ca);
-		array_set_path($backend,'clientcert_crl/item', $a_clientcert_crl);
-		array_set_path($backend,'a_extaddr/item', $a_extaddr);
-		array_set_path($backend,'a_actionitems/item', $a_actionitems);
-		array_set_path($backend,'a_errorfiles/item', $a_errorfiles);
+
+		if (!empty($a_acl)) {
+			array_set_path($backend,'ha_acls/item', $a_acl);
+		} else {
+			array_del_path($backend,'ha_acls/item');
+		}
+		if (!empty($a_certificates)) {
+			array_set_path($backend,'ha_certificates/item', $a_certificates);
+		} else {
+			array_del_path($backend,'ha_certificates/item');
+		}
+		if (!empty($a_clientcert_ca)) {
+			array_set_path($backend,'clientcert_ca/item', $a_clientcert_ca);
+		} else {
+			array_del_path($backend,'clientcert_ca/item');
+		}
+		if (!empty($a_clientcert_crl)) {
+			array_set_path($backend,'clientcert_crl/item', $a_clientcert_crl);
+		} else {
+			array_del_path($backend,'clientcert_crl/item');
+		}
+		if (!empty($a_extaddr)) {
+			array_set_path($backend,'a_extaddr/item', $a_extaddr);
+		} else {
+			array_del_path($backend,'a_extaddr/item');
+		}
+		if (!empty($a_actionitems)) {
+			array_set_path($backend,'a_actionitems/item', $a_actionitems);
+		} else {
+			array_del_path($backend,'a_actionitems/item');
+		}
+		if (!empty($a_errorfiles)) {
+			array_set_path($backend,'a_errorfiles/item', $a_errorfiles);
+		} else {
+			array_del_path($backend,'a_errorfiles/item');
+		}
 
 		config_set_path('installedpackages/haproxy/ha_backends', $backends_config);
 

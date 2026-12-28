@@ -8,6 +8,7 @@
     SUBDIR += antimony
     SUBDIR += apache-commons-jelly
     SUBDIR += asm-lsp
+    SUBDIR += asmc
     SUBDIR += asn1c
     SUBDIR += atlast
     SUBDIR += awka
@@ -19,6 +20,7 @@
     SUBDIR += c
     SUBDIR += cairo
     SUBDIR += cbmbasic
+    SUBDIR += cbqn
     SUBDIR += ccl
     SUBDIR += ceylon
     SUBDIR += cfortran
@@ -42,10 +44,11 @@
     SUBDIR += crystal
     SUBDIR += csharp-mode.el
     SUBDIR += cython
-    SUBDIR += cython3
+    SUBDIR += cython0
     SUBDIR += dhall
     SUBDIR += dlang-tools
     SUBDIR += dotnet
+    SUBDIR += dotnet-devel
     SUBDIR += dotnet-host
     SUBDIR += dotnet8
     SUBDIR += duktape
@@ -104,12 +107,14 @@
     SUBDIR += ghc92
     SUBDIR += ghc94
     SUBDIR += ghc96
+    SUBDIR += ghc98
     SUBDIR += gir-to-d
     SUBDIR += gjs
     SUBDIR += gleam
     SUBDIR += gluon
     SUBDIR += gnat12
     SUBDIR += gnat13
+    SUBDIR += gnat14
     SUBDIR += gnatcross-binutils-aarch64
     SUBDIR += gnatcross-sysroot-aarch64
     SUBDIR += gnatdroid-binutils
@@ -120,13 +125,8 @@
     SUBDIR += gnu-cobol
     SUBDIR += gnustep-base
     SUBDIR += go
-    SUBDIR += go-devel
-    SUBDIR += go120
-    SUBDIR += go121
-    SUBDIR += go122
-    SUBDIR += go123
-    SUBDIR += go124
     SUBDIR += go125
+    SUBDIR += go126
     SUBDIR += gomacro
     SUBDIR += gprolog
     SUBDIR += gptscript
@@ -162,8 +162,10 @@
     SUBDIR += julia
     SUBDIR += jython
     SUBDIR += kawa
+    SUBDIR += kefir
     SUBDIR += kf5-kross
     SUBDIR += kotlin
+    SUBDIR += kotlin22
     SUBDIR += kturtle
     SUBDIR += lafontaine
     SUBDIR += lci
@@ -269,8 +271,6 @@
     SUBDIR += pfe
     SUBDIR += pharo
     SUBDIR += php-mode.el
-    SUBDIR += php81
-    SUBDIR += php81-extensions
     SUBDIR += php82
     SUBDIR += php82-extensions
     SUBDIR += php83
@@ -290,13 +290,13 @@
     SUBDIR += ptoc
     SUBDIR += purescript
     SUBDIR += py-dhall
+    SUBDIR += py-gherkin-official
     SUBDIR += py-hy
     SUBDIR += py-lupa
     SUBDIR += py-sly
     SUBDIR += py-textX
     SUBDIR += python
     SUBDIR += python-doc-html
-    SUBDIR += python-doc-pdf-a4
     SUBDIR += python-doc-text
     SUBDIR += python-mode.el
     SUBDIR += python-tools
@@ -306,7 +306,9 @@
     SUBDIR += python310
     SUBDIR += python311
     SUBDIR += python312
-    SUBDIR += python39
+    SUBDIR += python313
+    SUBDIR += python313t
+    SUBDIR += python314
     SUBDIR += qmasm
     SUBDIR += quickjs
     SUBDIR += quickjs-ng
@@ -326,7 +328,7 @@
     SUBDIR += ruby32
     SUBDIR += ruby33
     SUBDIR += ruby34
-    SUBDIR += ruby35
+    SUBDIR += ruby40
     SUBDIR += rubygem-rb_sys
     SUBDIR += rubygem-ruby_language_server
     SUBDIR += runawk
@@ -360,11 +362,9 @@
     SUBDIR += smlnj
     SUBDIR += snobol4
     SUBDIR += solidity
-    SUBDIR += spidermonkey102
     SUBDIR += spidermonkey115
     SUBDIR += spidermonkey128
-    SUBDIR += spidermonkey78
-    SUBDIR += spidermonkey91
+    SUBDIR += spidermonkey140
     SUBDIR += squeak
     SUBDIR += squirrel
     SUBDIR += starlark-rust
@@ -382,8 +382,7 @@
     SUBDIR += tolua++
     SUBDIR += trealla-prolog
     SUBDIR += tuareg-mode.el
-    SUBDIR += typescript
-    SUBDIR += typstfmt
+    SUBDIR += typescript-go
     SUBDIR += typstyle
     SUBDIR += ucc
     SUBDIR += urweb
@@ -398,5 +397,6 @@
     SUBDIR += ypsilon
     SUBDIR += zephir
     SUBDIR += zig
+    SUBDIR += zig014
 
 .include <bsd.port.subdir.mk>

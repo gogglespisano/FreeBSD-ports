@@ -1,7 +1,7 @@
-TIMESTAMP = 1758004550
-SHA256 (go/www_adguardhome/adguardhome-v0.107.66/AdGuardHome_frontend.tar.gz) = 18ead3a9a0c710a05d63a3f967795709120a8f50e8938462860022ada3c950e4
-SIZE (go/www_adguardhome/adguardhome-v0.107.66/AdGuardHome_frontend.tar.gz) = 2555897
-SHA256 (go/www_adguardhome/adguardhome-v0.107.66/v0.107.66.mod) = e5edf9f791048cb1be4cccb7e25a41b32e9096de47c5f49c95ca3b698d06ff72
-SIZE (go/www_adguardhome/adguardhome-v0.107.66/v0.107.66.mod) = 5691
-SHA256 (go/www_adguardhome/adguardhome-v0.107.66/v0.107.66.zip) = 737e5217f3f7686fb03695b76b49d56169c833616e584fd14f493250570416d4
-SIZE (go/www_adguardhome/adguardhome-v0.107.66/v0.107.66.zip) = 2802429
+TIMESTAMP = 1772989251
+SHA256 (go/www_adguardhome/adguardhome-v0.107.72/AdGuardHome_frontend.tar.gz) = bfdedb78b10269d2b263fcea658b24ee7597770be1ca635d56f6419f825dfecc
+SIZE (go/www_adguardhome/adguardhome-v0.107.72/AdGuardHome_frontend.tar.gz) = 2591664
+SHA256 (go/www_adguardhome/adguardhome-v0.107.72/v0.107.72.mod) = a93650adeb515d06285b298beaddedd9b59c1ad8815f2ef038f53e4994f12997
+SIZE (go/www_adguardhome/adguardhome-v0.107.72/v0.107.72.mod) = 5806
+SHA256 (go/www_adguardhome/adguardhome-v0.107.72/v0.107.72.zip) = 510977b9e7fd4388f0ad712214d58c226ed939ea043ad048cb70997aa6d45a26
+SIZE (go/www_adguardhome/adguardhome-v0.107.72/v0.107.72.zip) = 2880367

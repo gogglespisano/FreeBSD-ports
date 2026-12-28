@@ -1,6 +1,7 @@
 PORTNAME=	amass
 DISTVERSIONPREFIX=	v
 DISTVERSION=	5.0.1
+PORTREVISION=	8
 CATEGORIES=	dns
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -11,11 +12,12 @@ WWW=		https://owasp.org/www-project-amass/ \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BROKEN_i386=	compilation fails: cgo_specific.go:100:2: type [1073741824]*_Ctype_char larger than address space
+ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS_REASON=	module modernc.org/sqlite only supported on aarch64 and amd64
 
 LIB_DEPENDS=	libpostal.so:misc/libpostal
 
-USES=		go:1.24,modules pkgconfig
+USES=		go:1.24+,modules pkgconfig
 
 GO_MODULE=	github.com/owasp-amass/amass/v5
 GO_TARGET=	./cmd/${PORTNAME}

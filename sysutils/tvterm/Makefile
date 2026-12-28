@@ -1,8 +1,8 @@
 PORTNAME=	tvterm
-PORTVERSION=	g20250621
+PORTVERSION=	g20251031
 CATEGORIES=	sysutils
 
-MAINTAINER=	tiago.gasiba@gmail.com
+MAINTAINER=	tiga@FreeBSD.org
 COMMENT=	Terminal emulator powered by Turbo Vision
 WWW=		https://github.com/magiblot/tvterm
 
@@ -16,7 +16,7 @@ USES=		cmake ncurses
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	magiblot
-GH_TAGNAME=	c6abf12
+GH_TAGNAME=	8d12913
 
 CMAKE_ON=	BUILD_SHARED_LIBS \
 		TVTERM_USE_SYSTEM_LIBVTERM \

@@ -1,9 +1,8 @@
 PORTNAME=	chawan
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.2.2
+DISTVERSION=	0.3.2
 CATEGORIES=	www
-MASTER_SITES=	https://git.sr.ht/~bptato/chawan/archive/
-DISTNAME=	${DISTVERSIONFULL}
+MASTER_SITES=	https://git.sr.ht/~bptato/${PORTNAME}/archive/${DISTVERSIONFULL}${EXTRACT_SUFX}?dummy=/
 
 MAINTAINER=	hoanga@gmail.com
 COMMENT=	Chawan is a text-mode web browser and pager
@@ -18,8 +17,6 @@ LIB_DEPENDS=	libbrotlidec.so:archivers/brotli \
 		libssh2.so:security/libssh2
 
 USES=		gmake libtool pkgconfig ssl
-
-WRKSRC=		${WRKDIR}/chawan-${DISTVERSIONFULL}
 
 MAKE_ENV+=	PATH=${LOCALBASE}/nim/bin:${PATH}
 

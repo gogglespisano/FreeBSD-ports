@@ -1,5 +1,5 @@
-TIMESTAMP = 1758619244
-SHA256 (go/net_nats-server/nats-server-v2.12.0/v2.12.0.mod) = 891e3263c925f50bf8a8ec5d677cc57d2b469e361d5ad37ad99190f3571ac0f9
-SIZE (go/net_nats-server/nats-server-v2.12.0/v2.12.0.mod) = 509
-SHA256 (go/net_nats-server/nats-server-v2.12.0/v2.12.0.zip) = 56930547b012df9a8f03066f7730b31b2aafb0580f5ef0844a320d151958129d
-SIZE (go/net_nats-server/nats-server-v2.12.0/v2.12.0.zip) = 2979727
+TIMESTAMP = 1769599183
+SHA256 (go/net_nats-server/nats-server-v2.12.4/v2.12.4.mod) = c603aa27d940652e3009e2315a600e4cf870a9d9b0a371594d3680960b60a591
+SIZE (go/net_nats-server/nats-server-v2.12.4/v2.12.4.mod) = 754
+SHA256 (go/net_nats-server/nats-server-v2.12.4/v2.12.4.zip) = 76c5a64bf1d6557d5daf29822c1938460772bf427f985b636df2b631e0919066
+SIZE (go/net_nats-server/nats-server-v2.12.4/v2.12.4.zip) = 3060441

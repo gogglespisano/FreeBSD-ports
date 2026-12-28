@@ -1,6 +1,7 @@
 PORTNAME=	mongodb
 DISTVERSIONPREFIX=	r
-DISTVERSION=	7.0.24
+DISTVERSION=	7.0.31
+PORTREVISION=	2
 CATEGORIES=	databases net
 PKGNAMESUFFIX=	${DISTVERSION:R:S/.//}
 
@@ -62,7 +63,7 @@ python_OLD_CMD=	@python_interpreter@
 
 HAS_CONFIGURE=		yes
 CONFIGURE_SCRIPT=	gen-config.sh
-CONFIGURE_ARGS+=	${MOZJS_ARCH} \
+CONFIGURE_ARGS=		${MOZJS_ARCH} \
 			freebsd
 CONFIGURE_ENV+=		PYTHON3="${PYTHON_CMD}"
 
@@ -130,6 +131,7 @@ MOZJS_WRKSRC=	${WRKSRC}/src/third_party/mozjs
 
 .if ${FLAVOR:U} == armv80a
 OPTIONS_SET+=	ARMV80A
+MAKE_JOBS_UNSAFE=	yes
 .endif
 
 .include <bsd.port.pre.mk>

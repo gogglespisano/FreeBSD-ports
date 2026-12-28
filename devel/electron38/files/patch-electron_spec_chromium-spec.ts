@@ -1,4 +1,4 @@
---- electron/spec/chromium-spec.ts.orig	2025-09-02 20:56:04 UTC
+--- electron/spec/chromium-spec.ts.orig	2026-03-10 11:28:57 UTC
 +++ electron/spec/chromium-spec.ts
 @@ -475,13 +475,13 @@ describe('command line switches', () => {
      it('should not set an invalid locale', async () => testLocale('asdfkl', `${currentLocale}|${currentSystemLocale}|${currentPreferredLanguages}`));
@@ -18,7 +18,7 @@
    });
  
    describe('--remote-debugging-pipe switch', () => {
-@@ -2965,12 +2965,12 @@ describe('font fallback', () => {
+@@ -3303,12 +3303,12 @@ describe('font fallback', () => {
        expect(fonts[0].familyName).to.equal('Arial');
      } else if (process.platform === 'darwin') {
        expect(fonts[0].familyName).to.equal('Helvetica');
@@ -33,7 +33,7 @@
      const html = `
      <html lang="ja-JP">
        <head>
-@@ -3522,7 +3522,7 @@ describe('paste execCommand', () => {
+@@ -3860,7 +3860,7 @@ describe('paste execCommand', () => {
    });
  });
  

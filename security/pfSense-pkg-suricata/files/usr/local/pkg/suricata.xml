@@ -8,7 +8,7 @@
  * suricata.xml
  *
  * part of pfSense (https://www.pfsense.org)
- * Copyright (c) 2016-2025 Rubicon Communications, LLC (Netgate)
+ * Copyright (c) 2016-2026 Rubicon Communications, LLC (Netgate)
  * Copyright (c) 2014-2020 Bill Meeks
  * All rights reserved.
  *
@@ -29,7 +29,9 @@
 	<description>Suricata IDS/IPS Package</description>
 	<name>suricata</name>
 	<title>Services: Suricata IDS</title>
+	<donotsave>true</donotsave>
 	<include_file>/usr/local/pkg/suricata/suricata.inc</include_file>
+	<ramdisk_dir_names>suricata</ramdisk_dir_names>
 	<menu>
 		<name>Suricata</name>
 		<tooltiptext>Configure Suricata settings</tooltiptext>

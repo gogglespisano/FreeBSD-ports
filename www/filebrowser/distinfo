@@ -1,7 +1,7 @@
-TIMESTAMP = 1757871114
-SHA256 (go/www_filebrowser/filebrowser-filebrowser-v2.43.0_GH0/filebrowser-v2.43.0.frontend.tar.gz) = 7ee1459bbc7ba0f1d77e800d56b922679975b33d046d7642a8fbd6c842812c8f
-SIZE (go/www_filebrowser/filebrowser-filebrowser-v2.43.0_GH0/filebrowser-v2.43.0.frontend.tar.gz) = 2330932
-SHA256 (go/www_filebrowser/filebrowser-filebrowser-v2.43.0_GH0/go.mod) = 2d9ea37e7c9c4de9f21ebc040de03ea38bb5fd35c89a770d2535240a54c6df19
-SIZE (go/www_filebrowser/filebrowser-filebrowser-v2.43.0_GH0/go.mod) = 3248
-SHA256 (go/www_filebrowser/filebrowser-filebrowser-v2.43.0_GH0/filebrowser-filebrowser-v2.43.0_GH0.tar.gz) = 9c3acee7567986ceef331e3eea0236b4dd9a41bf3874449fbb9bdc22c00a0aab
-SIZE (go/www_filebrowser/filebrowser-filebrowser-v2.43.0_GH0/filebrowser-filebrowser-v2.43.0_GH0.tar.gz) = 5292870
+TIMESTAMP = 1772472953
+SHA256 (go/www_filebrowser/filebrowser-filebrowser-v2.61.0_GH0/filebrowser-v2.61.0.frontend.tar.gz) = 7e3a0aa1fb8631a454fee5d05aba94cd819f334f110209148377d7dc40ead40c
+SIZE (go/www_filebrowser/filebrowser-filebrowser-v2.61.0_GH0/filebrowser-v2.61.0.frontend.tar.gz) = 4180025
+SHA256 (go/www_filebrowser/filebrowser-filebrowser-v2.61.0_GH0/go.mod) = eb8e51e26066e1a57a0a810a91b85fea8086e8bc39ea034bfc8708a41068b463
+SIZE (go/www_filebrowser/filebrowser-filebrowser-v2.61.0_GH0/go.mod) = 3698
+SHA256 (go/www_filebrowser/filebrowser-filebrowser-v2.61.0_GH0/filebrowser-filebrowser-v2.61.0_GH0.tar.gz) = 9c85502cbb28b3812aeec921fb8fe51694d5a837aa4415c026c327522492ba05
+SIZE (go/www_filebrowser/filebrowser-filebrowser-v2.61.0_GH0/filebrowser-filebrowser-v2.61.0_GH0.tar.gz) = 5396131

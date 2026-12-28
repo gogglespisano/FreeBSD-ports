@@ -8,7 +8,7 @@
  * squidguard.xml
  *
  * part of pfSense (https://www.pfsense.org)
- * Copyright (c) 2015-2025 Rubicon Communications, LLC (Netgate)
+ * Copyright (c) 2015-2026 Rubicon Communications, LLC (Netgate)
  * Copyright (C) 2006-2013 Sergey Dvoriancev <dv_serg@mail.ru>
  * All rights reserved.
  *
@@ -28,7 +28,9 @@
 	</copyright>
 	<name>squidguardgeneral</name>
 	<title>Proxy filter SquidGuard: General settings</title>
+	<addedit_string>SquidGuard: changed General settings</addedit_string>
 	<include_file>/usr/local/pkg/squidguard.inc</include_file>
+	<ramdisk_dir_names>squidGuard</ramdisk_dir_names>
 	<!-- Installation -->
 	<menu>
 		<name>SquidGuard Proxy Filter</name>

@@ -1,5 +1,5 @@
 PORTNAME=	appjail
-DISTVERSION=	4.3.1.20250926
+DISTVERSION=	4.10.1.20260323
 PORTEPOCH=	1
 CATEGORIES=	sysutils
 PKGNAMESUFFIX=	-devel
@@ -16,7 +16,7 @@ CONFLICTS=	appjail
 USE_GITHUB=	yes
 GH_ACCOUNT=	DtxdF
 GH_PROJECT=	AppJail
-GH_TAGNAME=	741be10199828e1af3859b651ec21c9fd5b698c5
+GH_TAGNAME=	8322f842fa9bdec3645a38c714444fe2adf6efbb
 
 MAKE_ARGS=	APPJAIL_VERSION=${DISTVERSION}+${GH_TAGNAME}
 ALL_TARGET=	utils-strip
@@ -25,17 +25,26 @@ SUB_FILES=	pkg-message
 
 PORTDOCS=	README.md
 
-OPTIONS_DEFINE=			DEBOOTSTRAP DOAS DOCS GIT OCI
+OPTIONS_DEFINE=		DEBOOTSTRAP DOAS DOCS GIT OCI PKGBASE X11
+OPTIONS_DEFAULT=	OCI PKGBASE
 
-DEBOOTSTRAP_DESC=		Support for Debian and Ubuntu jails
-DOAS_DESC=			Add support for unprivileged users
-OCI_DESC=			Add support for OCI
+DEBOOTSTRAP_DESC=	Support for Debian and Ubuntu jails
+DOAS_DESC=		Add support for unprivileged users
+OCI_DESC=		Add support for OCI
+PKGBASE_DESC=		Add support for pkgbase
+X11_DESC=		Add support for x11
 
 DEBOOTSTRAP_RUN_DEPENDS=	debootstrap>0:sysutils/debootstrap
 DOAS_RUN_DEPENDS=		doas>0:security/doas
 GIT_RUN_DEPENDS=		git>0:devel/git
 OCI_RUN_DEPENDS=		buildah>0:sysutils/buildah \
 				jq>0:textproc/jq
+PKGBASE_RUN_DEPENDS=		${LOCALBASE}/sbin/pkg:${PKG_ORIGIN}
+X11_RUN_DEPENDS=		su-exec:security/su-exec \
+				xauth:x11/xauth \
+				xdotool:x11/xdotool \
+				Xephyr:x11-servers/xorg-server@xephyr \
+				xseticon:x11/xseticon
 
 post-install:
 	${MKDIR} ${STAGEDIR}/${ETCDIR}

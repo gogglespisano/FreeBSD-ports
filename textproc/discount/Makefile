@@ -1,5 +1,5 @@
 PORTNAME=	discount
-PORTVERSION=	3.0.1.1
+PORTVERSION=	3.0.1.2
 CATEGORIES=	textproc devel
 MASTER_SITES=	https://www.pell.portland.or.us/~orc/Code/discount/
 
@@ -11,7 +11,7 @@ WWW=		https://www.pell.portland.or.us/~orc/Code/discount/ \
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/COPYRIGHT
 
-USES=		cpe pathfix pkgconfig tar:bz2
+USES=		cpe pkgconfig tar:bz2
 
 CFLAGS+=	-fPIC
 CONFIGURE_ARGS=	--prefix=${PREFIX} --shared

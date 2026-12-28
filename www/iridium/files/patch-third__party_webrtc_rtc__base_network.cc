@@ -1,6 +1,6 @@
---- third_party/webrtc/rtc_base/network.cc.orig	2025-09-11 13:19:19 UTC
+--- third_party/webrtc/rtc_base/network.cc.orig	2026-03-24 16:59:08 UTC
 +++ third_party/webrtc/rtc_base/network.cc
-@@ -303,7 +303,12 @@ AdapterType GetAdapterTypeFromName(absl::string_view n
+@@ -310,7 +310,12 @@ AdapterType GetAdapterTypeFromName(absl::string_view n
    }
  #endif
  

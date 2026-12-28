@@ -1,12 +1,12 @@
 PORTNAME=	algol68g
-PORTVERSION=	3.5.12
+PORTVERSION=	3.10.14
 PORTREVISION=	1
 CATEGORIES=	lang
 MASTER_SITES=	https://jmvdveer.home.xs4all.nl/ LOCAL/danfe
 
 MAINTAINER=	danfe@FreeBSD.org
 COMMENT=	Algol 68 Genie hybrid compiler-interpreter
-WWW=		https://www.xs4all.nl/~jmvdveer/algol.html
+WWW=		https://jmvdveer.home.xs4all.nl/algol.html
 
 LICENSE=	GPLv3+
 

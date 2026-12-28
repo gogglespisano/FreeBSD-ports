@@ -68,6 +68,7 @@
     SUBDIR += lxqt-wayland-session
     SUBDIR += lxsession
     SUBDIR += magpie
+    SUBDIR += mango
     SUBDIR += marco
     SUBDIR += mcwm
     SUBDIR += metacity

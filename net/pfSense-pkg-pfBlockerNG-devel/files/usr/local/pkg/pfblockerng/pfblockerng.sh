@@ -27,6 +27,7 @@ pathgunzip=/usr/bin/gunzip
 pathhost=/usr/bin/host
 pathtar=/usr/bin/tar
 pathpfctl=/sbin/pfctl
+pathwc=/usr/bin/wc
 
 # Script Arguments
 alias="${2}"

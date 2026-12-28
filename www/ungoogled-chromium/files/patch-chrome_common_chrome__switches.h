@@ -1,6 +1,6 @@
---- chrome/common/chrome_switches.h.orig	2025-09-10 13:22:16 UTC
+--- chrome/common/chrome_switches.h.orig	2026-03-15 18:32:51 UTC
 +++ chrome/common/chrome_switches.h
-@@ -275,7 +275,7 @@ extern const char kDebugPrint[];
+@@ -294,7 +294,7 @@ extern const char kDebugPrint[];
  #endif
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_MAC) || \
@@ -8,9 +8,9 @@
 +    BUILDFLAG(IS_WIN) || BUILDFLAG(IS_BSD)
  extern const char kEnableNewAppMenuIcon[];
  extern const char kGuest[];
- extern const char kForceNtpMobilePromo[];
-@@ -293,7 +293,7 @@ extern const char kGlicDev[];
- extern const char kGlicHostLogging[];
+ #endif
+@@ -319,7 +319,7 @@ extern const char kGlicGuestUrlPresetPreprod[];
+ extern const char kGlicGuestUrlPresetProd[];
  #endif
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)

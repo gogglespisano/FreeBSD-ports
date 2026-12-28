@@ -1,6 +1,7 @@
 PORTNAME=	step-cli
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.28.7
+DISTVERSION=	0.29.0
+PORTREVISION=	4
 CATEGORIES=	security
 
 MAINTAINER=	mw@wipp.bayern
@@ -10,7 +11,7 @@ WWW=		https://smallstep.com/cli/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.22,modules shebangfix
+USES=		go:modules shebangfix
 
 SHEBANG_FILES=	autocomplete/bash_autocomplete
 

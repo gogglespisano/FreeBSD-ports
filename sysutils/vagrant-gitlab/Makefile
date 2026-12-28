@@ -1,6 +1,7 @@
 PORTNAME=	vagrant
 PORTVERSION=	2.4.9
 DISTVERSIONPREFIX=	v
+PORTREVISION=	2
 CATEGORIES=	sysutils rubygems devel
 PKGNAMESUFFIX=	-gitlab
 
@@ -25,7 +26,7 @@ RUN_DEPENDS=	ca_root_nss>=0:security/ca_root_nss \
 		rubygem-hashicorp-checkpoint>=0.1.5<0.2:www/rubygem-hashicorp-checkpoint \
 		rubygem-i18n>=1.12,2<2,2:devel/rubygem-i18n \
 		rubygem-ipaddr>=1.2.4:net/rubygem-ipaddr \
-		rubygem-listen>=3.7<4:devel/rubygem-listen \
+		rubygem-listen-gitlab>=3.7<4:devel/rubygem-listen-gitlab \
 		rubygem-log4r>=1.1.9<1.1.11:sysutils/rubygem-log4r \
 		rubygem-logger-gitlab>=1.0<2:devel/rubygem-logger-gitlab \
 		rubygem-mime-types-gitlab>=3.3<4:misc/rubygem-mime-types-gitlab \
@@ -39,7 +40,7 @@ RUN_DEPENDS=	ca_root_nss>=0:security/ca_root_nss \
 		rubygem-rubyzip-gitlab>=2.3.2:archivers/rubygem-rubyzip-gitlab \
 		rubygem-vagrant_cloud-gitlab>=3.1.2<3.2:sysutils/rubygem-vagrant_cloud-gitlab \
 		rubygem-wdm>=0.2.0<0.3:devel/rubygem-wdm \
-		rubygem-winrm>=2.3.9<3:sysutils/rubygem-winrm \
+		rubygem-winrm-gitlab>=2.3.9<3:sysutils/rubygem-winrm-gitlab \
 		rubygem-winrm-elevated-gitlab>=1.2.3<2:sysutils/rubygem-winrm-elevated-gitlab \
 		rubygem-winrm-fs-gitlab>=1.3.5<2:filesystems/rubygem-winrm-fs-gitlab
 

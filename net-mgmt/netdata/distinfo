@@ -1,7 +1,7 @@
-TIMESTAMP = 1756063762
-SHA256 (netdata/netdata-v2.6.3.tar.gz) = ae99834889c04b5d49b1b03cf1db8812a9b3c6498dd097414bee01a3844c9001
-SIZE (netdata/netdata-v2.6.3.tar.gz) = 32799972
-SHA256 (netdata/agent_20250824.tar.gz) = 4b6cc8e789bc782a334cf81685462db25804d3d6d58101dd15606a0473e0ac80
-SIZE (netdata/agent_20250824.tar.gz) = 13362573
-SHA256 (netdata/go.mod) = 98d3ad65efcde774bc1c4392e25ab11e53dbad100728470e517165faaf561d70
-SIZE (netdata/go.mod) = 8031
+TIMESTAMP = 1768531216
+SHA256 (netdata/netdata-v2.8.5.tar.gz) = 14bcb133738537101f9a5fb0b27f341720ac22e0f4a71ac59e59f769b7323c05
+SIZE (netdata/netdata-v2.8.5.tar.gz) = 16491018
+SHA256 (netdata/agent_20260115.tar.gz) = 1465fc8a0d28ab841a90d838c8720c162eb912fccbea2f2daab93af5a2538c58
+SIZE (netdata/agent_20260115.tar.gz) = 16541674
+SHA256 (netdata/go.mod) = ff9e904bc031b267f3a1ace6ef1970f052873e27ac257976af76075649b98677
+SIZE (netdata/go.mod) = 8469

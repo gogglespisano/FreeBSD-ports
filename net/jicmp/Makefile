@@ -1,5 +1,6 @@
 PORTNAME=	jicmp
 PORTVERSION=	1.4.4
+PORTREVISION=	1
 CATEGORIES=	net java
 MASTER_SITES=	SF/opennms/JICMP/stable-1.4/
 
@@ -10,6 +11,7 @@ WWW=		https://www.opennms.org/index.php/Jicmp
 WRKSRC=		${WRKDIR}/jicmp-${PORTVERSION}
 
 USES=		java libtool
+JAVA_VERSION=	8
 JAVA_VENDOR=	openjdk
 USE_LDCONFIG=	yes
 

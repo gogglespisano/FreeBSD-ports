@@ -17,8 +17,6 @@
     SUBDIR += catapult
     SUBDIR += cemu
     SUBDIR += cingb
-    SUBDIR += citra
-    SUBDIR += citra-qt5
     SUBDIR += cpmtools
     SUBDIR += cpmtools2
     SUBDIR += darcnes
@@ -33,11 +31,12 @@
     SUBDIR += elliott-803
     SUBDIR += emu64
     SUBDIR += emulationstation
+    SUBDIR += emutos
     SUBDIR += es-de
     SUBDIR += fbneo
     SUBDIR += fbsd-duckstation
     SUBDIR += fceux
-    SUBDIR += firebird-emu
+    SUBDIR += firebird
     SUBDIR += flexemu
     SUBDIR += flycast
     SUBDIR += fmsx
@@ -112,7 +111,6 @@
     SUBDIR += pcsx2
     SUBDIR += playonbsd
     SUBDIR += ppsspp
-    SUBDIR += ppsspp-qt5
     SUBDIR += py-gns3-converter
     SUBDIR += py-m64py
     SUBDIR += py-unicorn
@@ -130,6 +128,7 @@
     SUBDIR += rpcs3
     SUBDIR += rubygem-fission
     SUBDIR += rvvm
+    SUBDIR += rvvm-devel
     SUBDIR += sameboy
     SUBDIR += simh
     SUBDIR += simh-hp2100
@@ -161,8 +160,14 @@
     SUBDIR += virtualbox-ose-71
     SUBDIR += virtualbox-ose-72
     SUBDIR += virtualbox-ose-additions
+    SUBDIR += virtualbox-ose-additions-70
+    SUBDIR += virtualbox-ose-additions-71
+    SUBDIR += virtualbox-ose-additions-72
     SUBDIR += virtualbox-ose-additions-legacy
     SUBDIR += virtualbox-ose-additions-nox11
+    SUBDIR += virtualbox-ose-additions-nox11-70
+    SUBDIR += virtualbox-ose-additions-nox11-71
+    SUBDIR += virtualbox-ose-additions-nox11-72
     SUBDIR += virtualbox-ose-additions-nox11-legacy
     SUBDIR += virtualbox-ose-kmod
     SUBDIR += virtualbox-ose-kmod-70

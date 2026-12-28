@@ -1,5 +1,5 @@
 PORTNAME=	pfSense-pkg-pfBlockerNG-devel
-PORTVERSION=	3.2.11
+PORTVERSION=	3.2.16
 CATEGORIES=	net
 MASTER_SITES=	# empty
 DISTFILES=	# empty

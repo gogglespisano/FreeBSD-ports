@@ -182,6 +182,7 @@
     SUBDIR += py-frescobaldi
     SUBDIR += py-glyphsets
     SUBDIR += py-glyphtools
+    SUBDIR += py-plutoprint
     SUBDIR += py-pollyreports
     SUBDIR += py-preppy
     SUBDIR += py-psautohint
@@ -270,7 +271,6 @@
     SUBDIR += utopia
     SUBDIR += xmbibtex
     SUBDIR += xpdfopen
-    SUBDIR += xreader
     SUBDIR += xtexsh
     SUBDIR += yatex
 

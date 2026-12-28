@@ -1,5 +1,5 @@
 PORTNAME=	thinc
-PORTVERSION=	8.3.6
+PORTVERSION=	8.3.10
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI \
 		https://github.com/explosion/thinc/releases/download/release-v${PORTVERSION}/

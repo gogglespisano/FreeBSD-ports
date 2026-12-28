@@ -1,5 +1,5 @@
 PORTNAME=	arti
-DISTVERSION=	1.5.0
+DISTVERSION=	2.1.0
 PORTREVISION=	1
 CATEGORIES=	security
 
@@ -24,7 +24,7 @@ PLIST_SUB=	USERS="${USERS}" GROUPS="${GROUPS}"
 USE_GITLAB=	yes
 GL_SITE=	https://gitlab.torproject.org
 GL_ACCOUNT=	tpo/core
-GL_TAGNAME=	c5162c6067cf62e641538ffff7a01a03c5caaec4
+GL_TAGNAME=	8c0b86464ea69e365c4b62f8e337b12719807315
 CARGO_INSTALL=	no
 default_DESCR=	${.CURDIR}/pkg-descr
 full_DESCR=	${.CURDIR}/pkg-descr-full

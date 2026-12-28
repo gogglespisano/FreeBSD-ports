@@ -1,9 +1,6 @@
 PORTNAME=	plasma-workspace
 DISTVERSION=	${KDE_PLASMA_VERSION}
-PORTREVISION=	1
 CATEGORIES=	x11 kde kde-plasma
-PATCH_SITES=	https://invent.kde.org/plasma/plasma-workspace/-/commit/
-PATCHFILES=	30273fb2afcc6e304951c8895bb17d38255fed39.patch:-p1
 
 COMMENT=	KDE Plasma Workspace
 MAINTAINER=	kde@FreeBSD.org
@@ -39,10 +36,10 @@ USE_KDE=	activities activities-stats archive attica auth baloo \
 		itemviews jobwidgets kcmutils kdeclarative kio kirigami-addons \
 		kirigami2 kpipewire kquickcharts kscreenlocker kwin \
 		layer-shell-qt libkexiv2 libkscreen libksysguard libplasma \
-		newstuff notifications notifyconfig package parts phonon \
-		plasma5support prison runner service solid sonnet \
+		newstuff notifications package parts \
+		prison runner service solid sonnet \
 		statusnotifieritem svg syntaxhighlighting texteditor \
-		textwidgets unitconversion userfeedback wallet wayland \
+		textwidgets userfeedback wallet wayland \
 		widgetsaddons windowsystem xmlgui \
 		ecm:build plasma-wayland-protocols:build \
 		kwin-x11:run
@@ -50,13 +47,14 @@ USE_QT=		5compat base declarative location svg wayland
 USE_XORG=	ice sm x11 xau xcb xcursor xext xfixes xft xi xrender xtst
 SHEBANG_FILES=	components/calendar/kconf_update/migrate-calendar-to-plugin-id.py.in
 
-CMAKE_ON=	PLASMA_X11_DEFAULT_SESSION \
-		CMAKE_DISABLE_FIND_PACKAGE_KF6NetworkManagerQt
+CMAKE_ON=	CMAKE_DISABLE_FIND_PACKAGE_KF6NetworkManagerQt
 
 OPTIONS_DEFINE=	GTK
 
 GTK_DESC=		Global menu bar support for GTK applications
 GTK_RUN_DEPENDS=	appmenu-gtk-module>0:x11/gtk-app-menu
+
+IGNORE_FreeBSD_13=	requires timerfd(2)
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|%%LOCALBASE%%|${LOCALBASE}|g' \

@@ -1,6 +1,6 @@
 PORTNAME=	pangolin
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.9.2
+DISTVERSION=	0.9.4
 PORTREVISION=	1
 CATEGORIES=	x11-toolkits
 
@@ -20,6 +20,8 @@ LIB_DEPENDS=	libavcodec.so:multimedia/ffmpeg \
 		libzstd.so:archivers/zstd \
 		libwayland-client.so:graphics/wayland \
 		libxkbcommon.so:x11/libxkbcommon
+
+EXTRA_PATCHES=	${FILESDIR}/fix-build-with-clang.patch:-p1
 
 USES=		cmake compiler:c++17-lang eigen:3 gl jpeg localbase:ldflags pkgconfig xorg
 USE_XORG=	ice sm x11 xext

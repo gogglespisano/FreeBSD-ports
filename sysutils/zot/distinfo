@@ -1,5 +1,7 @@
-TIMESTAMP = 1758907509
-SHA256 (go/sysutils_zot/project-zot-zot-v2.1.8_GH0/go.mod) = 62e652f73d60e5edb6a8a0aacc3d3d5f907f16a5066799869348aef02075ac4c
-SIZE (go/sysutils_zot/project-zot-zot-v2.1.8_GH0/go.mod) = 29780
-SHA256 (go/sysutils_zot/project-zot-zot-v2.1.8_GH0/project-zot-zot-v2.1.8_GH0.tar.gz) = cd04f1eebd1157d6e6041d5c4369c27d3b03c3eb6d3d8e8e34014bd24712e9b4
-SIZE (go/sysutils_zot/project-zot-zot-v2.1.8_GH0/project-zot-zot-v2.1.8_GH0.tar.gz) = 1215366
+TIMESTAMP = 1773070915
+SHA256 (go/sysutils_zot/project-zot-zot-v2.1.15_GH0/zui.tgz) = 72e8948bbeb85c7659951d49ae4092be7ae4c7a5ef2afc8780572d0962bf6ba8
+SIZE (go/sysutils_zot/project-zot-zot-v2.1.15_GH0/zui.tgz) = 1091414
+SHA256 (go/sysutils_zot/project-zot-zot-v2.1.15_GH0/go.mod) = 3465b0d9b20c7ebba11008e6c96201b3372438ba29cb2aa7f0731b53a014895f
+SIZE (go/sysutils_zot/project-zot-zot-v2.1.15_GH0/go.mod) = 31692
+SHA256 (go/sysutils_zot/project-zot-zot-v2.1.15_GH0/project-zot-zot-v2.1.15_GH0.tar.gz) = 183525bc4ffdf031c6c7e40a013f888f3a1f9a7acc149baa01cd6adc00f59b23
+SIZE (go/sysutils_zot/project-zot-zot-v2.1.15_GH0/project-zot-zot-v2.1.15_GH0.tar.gz) = 1381350

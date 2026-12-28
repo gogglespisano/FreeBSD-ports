@@ -1,5 +1,5 @@
-TIMESTAMP = 1757787405
-SHA256 (go/security_nuclei/nuclei-v3.4.10/v3.4.10.mod) = 0d3b692dbe6922d8bc13cbc334140df320f21650d7b5d073bcb2e4ae294ef913
-SIZE (go/security_nuclei/nuclei-v3.4.10/v3.4.10.mod) = 18905
-SHA256 (go/security_nuclei/nuclei-v3.4.10/v3.4.10.zip) = c42c0eb9f5727fca98aa5ee45fdeebd39c26292dcd500d3f5bf7cfb9ae552abd
-SIZE (go/security_nuclei/nuclei-v3.4.10/v3.4.10.zip) = 12401381
+TIMESTAMP = 1769972019
+SHA256 (go/security_nuclei/nuclei-v3.7.0/v3.7.0.mod) = 91f4fd621b20dc83969b8f645daf1dde5762cf87187412d62e995a9c52dc44f1
+SIZE (go/security_nuclei/nuclei-v3.7.0/v3.7.0.mod) = 21206
+SHA256 (go/security_nuclei/nuclei-v3.7.0/v3.7.0.zip) = 98661860c78614c12f4f54e930dfbe4227f355a1c72eb364954197e59877afe0
+SIZE (go/security_nuclei/nuclei-v3.7.0/v3.7.0.zip) = 12529867

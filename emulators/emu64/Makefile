@@ -3,9 +3,11 @@ DISTVERSION=	5.1.0
 PORTREVISION=	1
 CATEGORIES=	emulators
 
-MAINTAINER=	zirias@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Commodore 64 emulator
 WWW=		https://github.com/ThKattanek/emu64
+
+BROKEN=		Does not build with ffmpeg > 6
 
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/LICENSE

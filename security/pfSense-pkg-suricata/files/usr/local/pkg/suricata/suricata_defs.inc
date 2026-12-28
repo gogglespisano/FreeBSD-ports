@@ -3,7 +3,7 @@
  * suricata_defs.inc
  *
  * part of pfSense (https://www.pfsense.org)
- * Copyright (c) 2006-2025 Rubicon Communications, LLC (Netgate)
+ * Copyright (c) 2006-2026 Rubicon Communications, LLC (Netgate)
  * Copyright (c) 2005 Bill Marquette <bill.marquette@gmail.com>.
  * Copyright (c) 2003-2004 Manuel Kasper <mk@neon1.net>.
  * Copyright (c) 2009 Robert Zelaya Sr. Developer
@@ -24,6 +24,8 @@
  */
 
 require_once("pkg-utils.inc");
+
+define('LOG_PREFIX_PKG_SURICATA', 'Suricata');
 
 /*************************************************************************/
 /* This file contains definitions for various CONSTANTS used throughout  */

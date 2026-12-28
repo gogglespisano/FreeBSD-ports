@@ -24,6 +24,7 @@
     SUBDIR += blind
     SUBDIR += btavctpd
     SUBDIR += butt
+    SUBDIR += ccextractor
     SUBDIR += celluloid
     SUBDIR += cheese
     SUBDIR += chilitags
@@ -35,7 +36,6 @@
     SUBDIR += cmrtlib
     SUBDIR += cx88
     SUBDIR += dav1d
-    SUBDIR += decord
     SUBDIR += deforaos-camera
     SUBDIR += deforaos-player
     SUBDIR += dovi_tool
@@ -58,6 +58,7 @@
     SUBDIR += ffmpeg
     SUBDIR += ffmpeg3
     SUBDIR += ffmpeg4
+    SUBDIR += ffmpeg6
     SUBDIR += ffmpegthumbnailer
     SUBDIR += ffms2
     SUBDIR += ffnvcodec-headers
@@ -69,8 +70,8 @@
     SUBDIR += get_iplayer
     SUBDIR += gmmlib
     SUBDIR += gmp-api
-    SUBDIR += gpac-libgpac
-    SUBDIR += gpac-mp4box
+    SUBDIR += go2tv
+    SUBDIR += gpac
     SUBDIR += gpodder
     SUBDIR += gst123
     SUBDIR += gstreamer1
@@ -118,6 +119,7 @@
     SUBDIR += haruna
     SUBDIR += harvid
     SUBDIR += helvum
+    SUBDIR += hyprpwcenter
     SUBDIR += intel-media-sdk
     SUBDIR += iso2mkv
     SUBDIR += jellyfin
@@ -256,7 +258,6 @@
     SUBDIR += nymphcastlib
     SUBDIR += nymphrpc
     SUBDIR += obs-multi-rtmp
-    SUBDIR += obs-recursion-effect
     SUBDIR += obs-streamfx
     SUBDIR += obs-studio
     SUBDIR += obs-text-pthread
@@ -299,7 +300,6 @@
     SUBDIR += pwcview
     SUBDIR += py-av
     SUBDIR += py-cec
-    SUBDIR += py-decord
     SUBDIR += py-enzyme
     SUBDIR += py-gstreamer1
     SUBDIR += py-guessit
@@ -320,6 +320,7 @@
     SUBDIR += py-srt
     SUBDIR += py-subliminal
     SUBDIR += py-tartube
+    SUBDIR += py-torchcodec
     SUBDIR += py-trakit
     SUBDIR += py-tvnamer
     SUBDIR += py-ustreamer
@@ -365,11 +366,13 @@
     SUBDIR += syncplay
     SUBDIR += szap-s2
     SUBDIR += tautulli
+    SUBDIR += tenacity
     SUBDIR += termplay
     SUBDIR += tinyobjloader
     SUBDIR += tivodecode
     SUBDIR += totem
     SUBDIR += totem-pl-parser
+    SUBDIR += tsduck
     SUBDIR += tvheadend
     SUBDIR += ustreamer
     SUBDIR += uvg266

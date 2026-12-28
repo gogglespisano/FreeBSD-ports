@@ -1,6 +1,6 @@
---- components/device_signals/core/common/signals_features.cc.orig	2025-09-10 13:22:16 UTC
+--- components/device_signals/core/common/signals_features.cc.orig	2026-01-16 13:40:34 UTC
 +++ components/device_signals/core/common/signals_features.cc
-@@ -55,7 +55,7 @@ bool IsDetectedAgentSignalCollectionEnabled() {
+@@ -63,7 +63,7 @@ bool IsPolicyDataCollectionEnabled() {
  }
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || \
